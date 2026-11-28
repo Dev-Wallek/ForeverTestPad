@@ -222,6 +222,7 @@ Vorher den Ordner `ImprovedForever_Threat` in den AddOns-Ordner verlinken.
 ## Auktionshäuser getrennt (S-164 bis S-174)
 
 169. Am Auktionshaus deiner Fraktion: `/dump ImprovedForever.Auction.House()` zeigt „A“ (Allianz) oder „H“ (Horde); Sell-Tab, ein Item wählen: die Gewinnzeile sagt „after 5% cut“. Dasselbe am neutralen Auktionshaus (Beutebucht, Gadgetzan oder Ewige Warte): „N“ und „after 15% cut“. Verkauft dort etwas: die Rechnung in der Post zieht 15 % ab. Falls erreichbar, bei Quickcoin (Handelslager in Rotkammgebirge oder Brachland): was zeigt `/dump`, und findet man dort ein eben am Fraktions-AH eingestelltes Item?
+170. Nach dem Update, vor dem ersten AH-Besuch: Tooltips zeigen die Preise wie vorher, Auction-Tab „Price data“ nennt dieselbe Zahl Items mit „(Alliance)“ bzw. „(Horde)“. Am neutralen AH scannen: „Price data“ zeigt „(Neutral)“ mit eigener Zahl; Tooltips zeigen jetzt die neutralen Preise (das zuletzt besuchte Haus), auch nach `/reload`. Zurück am Fraktions-AH: wieder die alten Preise. „Clear this house's prices“ leert nur das gerade gezeigte Haus.
 
 ## Kampf
 
