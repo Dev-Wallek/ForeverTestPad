@@ -6,7 +6,7 @@
 -- tools/test_results.lua lists them. Escape closes the window (UISpecialFrames).
 -- The pad, while it's open: A start, X passed, Y failed, RB skip, LB
 -- screenshot, D-pad left / right the test before / after, up / down
--- scroll, B close.
+-- scroll, B close, Select gives the pad back (held a second: taken again).
 local _, TP = ...
 
 local READY = "|TInterface\\RaidFrame\\ReadyCheck-Ready:14|t "
@@ -160,6 +160,8 @@ local function Status(test)
     elseif result then
         lines[#lines + 1] = "Zuletzt " .. STATE_TEXT[result.state] .. " (" .. result.at .. ")"
     end
+    lines[#lines + 1] = win.free and "|cffffd100Pad frei: Select 1 s halten holt es zurück|r"
+        or "|cff9d917aSelect: Pad freigeben, das Fenster bleibt|r"
     return table.concat(lines, "\n")
 end
 
@@ -274,8 +276,38 @@ local function Build()
     local function Pad(on)
         if not InCombatLockdown() then win:EnableGamePadButton(on) end
     end
+    -- Select: the pad given back to the game, the window kept up (dimmed) to
+    -- read while testing; Select held a second takes it again (read from
+    -- the pad's state: the window hears no press while it lets go)
+    local HOLD_BACK = 1
+    local watch = CreateFrame("Frame", nil, win)
+    watch:Hide()
+    local function Free(on)
+        win.free = on
+        win:SetAlpha(on and 0.6 or 1)
+        Pad(not on)
+        watch:SetShown(on)
+        TP.RefreshTests()
+    end
+    actions.PADBACK = function() Free(true) end
+    watch:SetScript("OnUpdate", function(self)
+        local state = C_GamePad.GetDeviceMappedState(C_GamePad.GetActiveDeviceID())
+        local index = C_GamePad.ButtonBindingToIndex("PADBACK")
+        local held = state and state.buttons and index and state.buttons[index + 1]
+        if not held then
+            self.since = nil
+        elseif not self.since then
+            self.since = GetTime()
+        elseif GetTime() - self.since >= HOLD_BACK and not InCombatLockdown() then
+            self.since = nil
+            Free(false)
+        end
+    end)
     win:HookScript("OnShow", function() Pad(true) end)
-    win:HookScript("OnHide", function() Pad(false) end)
+    win:HookScript("OnHide", function()
+        if win.free then Free(false) end
+        Pad(false)
+    end)
     win.start = row1[2]
     for i, b in ipairs(row1) do
         b:SetPoint("BOTTOMLEFT", row1[i - 1] or win, row1[i - 1] and "BOTTOMRIGHT" or "BOTTOMLEFT",
