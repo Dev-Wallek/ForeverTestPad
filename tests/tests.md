@@ -270,9 +270,10 @@ Erst nach einer Spielrunde mit Daten: gelootet (auch graue Items, Kräuter oder 
 ## Angeln: Köder und Waffenwechsel (`feat/fishing-weapon-swap`)
 
 206. Angelmodus starten, R2 (Auswurf), gleich danach R2 R2 (Köder; mindestens ein Köder in der Tasche). Danach ist die Crossbar nicht auf die R2-Leiste geblättert, und nach dem nächsten Auswurf plündert A den Bobber. Fünfmal, einmal mit dem zweiten R2 lange gehalten. Bleibt sie geblättert: melden, ob der Köder drauf kam.
-207. Waffe in der Hand, Angel in der Tasche, außerhalb des Kampfs, nichts offen: oben links steht die Startzeile. R2 R2: die Angel kommt in die Hand, der Modus startet. B: Haupt- und Nebenhand (oder die Zweihandwaffe) sind wieder angelegt, die Angel liegt in der Tasche. Dasselbe mit doppeltem Rechtsklick und Esc, und einmal mit `/reload` im Modus vor B.
-208. `/console taintLog 1`. Wie 207 starten, dann einen Mob angreifen lassen: bei Kampfbeginn endet der Modus, Haupt- und Nebenhand sind wieder angelegt, kein `ADDON_ACTION_BLOCKED`. Fehlt nur die Nebenhand: melden.
-209. Wie 207 starten, die Angel von Hand gegen eine Waffe tauschen: der Modus endet, sonst wird nichts angelegt; danach die Angel von Hand anlegen, R2 R2, B: die Angel bleibt in der Hand. Dann wie 207 starten, sterben, wiederbeleben: die Waffen kommen zurück.
+207. Waffe in der Hand, Angel in der Tasche, außerhalb des Kampfs, nichts offen: oben links steht die Startzeile. R2 R2: die Angel kommt in die Hand, der Modus startet. B: die Waffen sind wieder angelegt, die Angel liegt in der Tasche. Einmal mit Einhand- und Nebenhandwaffe (beide kommen zurück, jede an ihren Platz), einmal mit Zweihandwaffe. Dasselbe mit doppeltem Rechtsklick und Esc, und einmal mit `/reload` im Modus vor B.
+208. `/console taintLog 1`. Wie 207 starten, dann einen Mob angreifen lassen (unter „Kampf“): bei Kampfbeginn endet der Modus, Haupt- und Nebenhand sind wieder angelegt, kein `ADDON_ACTION_BLOCKED`. Fehlt nur die Nebenhand: melden. Dann wie 207 starten, im Kampf `/reload` (Modus an): nach dem Kampf kommen die Waffen zurück.
+209. Wie 207 starten, die Angel von Hand gegen eine Waffe tauschen: der Modus endet, sonst wird nichts angelegt; danach die Angel von Hand anlegen, R2 R2, B: die Angel bleibt in der Hand. Dann wie 207 starten und außerhalb des Kampfs sterben (Fallschaden): beim Tod bleibt die Angel in der Hand, die Waffen kommen erst nach dem Wiederbeleben zurück. Einmal zur Leiche laufen, einmal (wenn möglich) von einem Spieler wiederbeleben lassen.
+210. Nebenhandwaffe an, Taschen voll (kein Platz für sie), Angel in der Tasche: R2 R2 bringt die Fehlermeldung des Spiels, kein Modus. Über 3 s warten, Platz schaffen, die Angel von Hand anlegen: der Modus startet nicht von selbst; R2 R2, B: die Angel bleibt in der Hand.
 
 ## Kampf
 
@@ -294,6 +295,6 @@ Im Kampf:
 
 Kampfbeginn:
 
-- 208: im Angelmodus, mit der Angel aus der Tasche angelegt: die Waffen kommen zurück, ohne Blockade.
 - 32: bei offenem ImprovedForever-Fenster, vorn und im Hintergrund: es schließt ohne Blockade; im Kampf öffnet `/if addons` nicht, Hinweis im Chat.
 - 155: Einstellungsfenster offen: es schließt; nach dem Kampf der Reihe nach Menü×2, `/if` und die Taste „Toggle Improved Forever panel“. Erwartet: jeder Weg öffnet es, kein Fehlerfenster; sonst melden, welcher Weg nicht öffnet, und den Fehlertext (Foto genügt).
+- 208: im Angelmodus, mit der Angel aus der Tasche angelegt: die Waffen kommen zurück, ohne Blockade.
