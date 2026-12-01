@@ -267,6 +267,13 @@ Erst nach einer Spielrunde mit Daten: gelootet (auch graue Items, Kräuter oder 
 204. Geld zählt richtig: Verkauf beim Händler und Gold aus einer verkauften Auktion stehen unter Sales, nicht unter Loot; in History zeigt „Sold …“ sie getrennt unter vendor bzw. auction. Quest-Gold steht unter Quests, Reparatur und Kauf unter Spent. Gold, das ein eigener Twink schickt, zählt nicht als Sales; Gold an einen eigenen Twink nicht als Spent (der Twink muss auf diesem Realm schon einmal mit Improved Forever eingeloggt gewesen sein). Ein gekauftes Item oder eines aus der Post erscheint nicht als Loot.
 205. Journal-Einstellungen „Loot, gold and crafting“ aus: das Ledger zählt nichts mehr, auch die Zeit steht (Zahlen bleiben stehen); innerhalb von 5 min wieder an: es zählt im selben Lauf weiter (nach über 5 min beginnt ein neuer). Der Tipp des Schalters nennt das Ledger.
 
+## Angeln: Köder und Waffenwechsel (`feat/fishing-weapon-swap`)
+
+206. Angelmodus starten, R2 (Auswurf), gleich danach R2 R2 (Köder; mindestens ein Köder in der Tasche). Danach ist die Crossbar nicht auf die R2-Leiste geblättert, und nach dem nächsten Auswurf plündert A den Bobber. Fünfmal, einmal mit dem zweiten R2 lange gehalten. Bleibt sie geblättert: melden, ob der Köder drauf kam.
+207. Waffe in der Hand, Angel in der Tasche, außerhalb des Kampfs, nichts offen: oben links steht die Startzeile. R2 R2: die Angel kommt in die Hand, der Modus startet. B: Haupt- und Nebenhand (oder die Zweihandwaffe) sind wieder angelegt, die Angel liegt in der Tasche. Dasselbe mit doppeltem Rechtsklick und Esc, und einmal mit `/reload` im Modus vor B.
+208. `/console taintLog 1`. Wie 207 starten, dann einen Mob angreifen lassen: bei Kampfbeginn endet der Modus, Haupt- und Nebenhand sind wieder angelegt, kein `ADDON_ACTION_BLOCKED`. Fehlt nur die Nebenhand: melden.
+209. Wie 207 starten, die Angel von Hand gegen eine Waffe tauschen: der Modus endet, sonst wird nichts angelegt; danach die Angel von Hand anlegen, R2 R2, B: die Angel bleibt in der Hand. Dann wie 207 starten, sterben, wiederbeleben: die Waffen kommen zurück.
+
 ## Kampf
 
 Ein Kampf deckt mehrere Punkte ab: direkt davor einen oder mehrere Aufbauten (A) machen, dann kämpfen und auf `ADDON_ACTION_BLOCKED` achten. Jeder Punkt dreimal, in beliebigen Kämpfen. Zum Kampf vom Fenster weggehen ist erlaubt.
@@ -287,5 +294,6 @@ Im Kampf:
 
 Kampfbeginn:
 
+- 208: im Angelmodus, mit der Angel aus der Tasche angelegt: die Waffen kommen zurück, ohne Blockade.
 - 32: bei offenem ImprovedForever-Fenster, vorn und im Hintergrund: es schließt ohne Blockade; im Kampf öffnet `/if addons` nicht, Hinweis im Chat.
 - 155: Einstellungsfenster offen: es schließt; nach dem Kampf der Reihe nach Menü×2, `/if` und die Taste „Toggle Improved Forever panel“. Erwartet: jeder Weg öffnet es, kein Fehlerfenster; sonst melden, welcher Weg nicht öffnet, und den Fehlertext (Foto genügt).
