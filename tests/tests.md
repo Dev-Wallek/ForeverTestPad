@@ -274,6 +274,17 @@ Erst nach einer Spielrunde mit Daten: gelootet (auch graue Items, Kräuter oder 
 204. Geld zählt richtig: Verkauf beim Händler und Gold aus einer verkauften Auktion stehen unter Sales, nicht unter Loot; in History zeigt „Sold …“ sie getrennt unter vendor bzw. auction. Quest-Gold steht unter Quests, Reparatur und Kauf unter Spent. Gold, das ein eigener Twink schickt, zählt nicht als Sales; Gold an einen eigenen Twink nicht als Spent (der Twink muss auf diesem Realm schon einmal mit Improved Forever eingeloggt gewesen sein). Ein gekauftes Item oder eines aus der Post erscheint nicht als Loot.
 205. Journal-Einstellungen „Loot, gold and crafting“ aus: das Ledger zählt nichts mehr, auch die Zeit steht (Zahlen bleiben stehen); innerhalb von 5 min wieder an: es zählt im selben Lauf weiter (nach über 5 min beginnt ein neuer). Der Tipp des Schalters nennt das Ledger.
 
+## Journal: Damage
+
+Das Spiel einmal ganz neu starten (neue Dateien). Der Schadensmesser des Spiels ist an. Dann mindestens vier Kämpfe über 5 s in zwei Unterzonen, einige mit Begleiter.
+
+218. Journal öffnen, RB: die Seite Damage (violettes Band, zweites von links). „THIS RUN“ und „HERE“ zeigen Kampfzeit, DPS, Best fight, Damage und Fights. Nach einem einzelnen Kampf mit dem Schadensmesser des Spiels vergleichen (dieser Kampf, nur du): Schaden gleich, DPS ungefähr gleich. Weicht etwas ab: beide Zahlen melden.
+219. Today rechts: A klappt einen Ort auf: die stärksten Zauber mit Schaden und Anteil, der Schaden des Begleiters mit seinem Namen dahinter. Fehlt der Begleiter: melden. X durch History (ein DPS-Balken je Tag) und Places (Y sortiert nach DPS, best fight, damage, time fought). Y zweimal in Today: nur der Lauf auf Damage beginnt neu, der im Ledger läuft weiter.
+220. Zahlen von „THIS RUN“ merken, außerhalb des Kampfs `/reload`, einen weiteren Kampf machen, 2 s warten, Journal öffnen: nur dieser eine Kampf ist dazugekommen, nichts doppelt. Dasselbe nach dem Betreten einer Instanz (der Schadensmesser setzt sich dort zurück) und nach Aus- und Einloggen: jeder neue Kampf zählt genau einmal.
+221. In einer Gruppe: sterben oder weglaufen, während die anderen weiterkämpfen, und danach in eine andere Unterzone gehen: dort entsteht kein Ort ohne Schaden, der Kampf steht einmal an seinem Ort.
+222. An einem Tag ohne Kampf (oder mit einem Twink): „Fights and deaths“ in den Journal-Einstellungen aus: die Seite nennt diesen Schalter; wieder an und den Schadensmesser des Spiels aus: sie nennt die Spieloption. Beides wieder an: „No fight today yet.“ Ein Kampf, während einer der beiden aus war, kommt nicht nachträglich dazu.
+223. Bänder unten links auf allen vier Seiten, mit dem Pad: sie liegen über der Leuchtlinie des Fensters, keine Linie läuft quer darüber. Die Tastenleiste verdeckt kein Band, auch in Ledger und Damage auf History (dort rückt sie nach rechts), und ist ganz auf dem Bildschirm.
+
 ## Angeln: Köder und Waffenwechsel (`feat/fishing-weapon-swap`)
 
 206. Angelmodus starten, R2 (Auswurf), gleich danach R2 R2 (Köder; mindestens ein Köder in der Tasche). Danach ist die Crossbar nicht auf die R2-Leiste geblättert, und nach dem nächsten Auswurf plündert A den Bobber. Fünfmal, einmal mit dem zweiten R2 lange gehalten. Bleibt sie geblättert: melden, ob der Köder drauf kam.
