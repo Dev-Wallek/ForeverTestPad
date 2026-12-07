@@ -282,6 +282,14 @@ Ein Kampf deckt mehrere Punkte ab: direkt davor einen oder mehrere Aufbauten (A)
 Vor dem Kampf (A), dann ein Kampf ohne Blockade:
 
 - 69: nach den Fällen a–d des Taint-Logs (der Kampf gehört noch in dasselbe Log).
+## Immersion: Lebenszahlen am Ziel
+
+Immersion-Einstellungen: „Target health numbers“ (Target) und „Nameplate health numbers“ (Nameplates) an.
+
+215. Einen Mob anvisieren: oben über dem rechten Ende der Lebenslinie und mittig auf der Linie seiner Plakette steht „aktuell / maximal“, beide gleich. Im Kampf bleiben beide sichtbar und laufen mit (unter „Kampf“). Ziel wechseln: die Zahl springt zur Plakette des neuen Ziels, auf den anderen steht keine; ohne Ziel keine.
+216. Einen Spieler und einen freundlichen NPC anvisieren: oben steht die Zahl bei beiden; auf der Plakette nur, wo eine Lebenslinie ist (beim NPC erst mit „Hide friendly NPC health bar“ aus). Jeden der zwei Schalter einzeln aus und an: nur seine Zahl geht und kommt, ohne `/reload`.
+217. Lesbarkeit: mit Debuffs, Zauberleiste und Bedrohungslinie unter der Plakette und mit beiden Linienhöhen auf 2 und 12 verdeckt die Zahl nichts Wichtiges. Ziel außer Reichweite: oben verblasst die Linie, die Zahl bleibt lesbar.
+
 - 152: Mail to Bank benutzt und das Postfenster mit dem Pad geschlossen (im selben Taint-Log).
 - 165: `/console taintLog 1`, „Nameplate threat“ und „who has it“ an; nach dem Kampf arbeitet die Interaktionstaste des Pads wie immer.
 
@@ -298,3 +306,4 @@ Kampfbeginn:
 - 32: bei offenem ImprovedForever-Fenster, vorn und im Hintergrund: es schließt ohne Blockade; im Kampf öffnet `/if addons` nicht, Hinweis im Chat.
 - 155: Einstellungsfenster offen: es schließt; nach dem Kampf der Reihe nach Menü×2, `/if` und die Taste „Toggle Improved Forever panel“. Erwartet: jeder Weg öffnet es, kein Fehlerfenster; sonst melden, welcher Weg nicht öffnet, und den Fehlertext (Foto genügt).
 - 208: im Angelmodus, mit der Angel aus der Tasche angelegt: die Waffen kommen zurück, ohne Blockade.
+- 215: beide Lebenszahlen bleiben sichtbar und laufen mit, auch nach einem Zielwechsel. Fehlt eine nur im Kampf: melden, welche.
