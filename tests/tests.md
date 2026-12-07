@@ -34,13 +34,15 @@ Der Scan geht höchstens alle 15 Minuten, also zwischen den Punkten warten.
 97. `ImprovedForever_Panel` verlinkt und an, `/reload`: oben eine dunkle Leiste mit „Level … %“ und dem Geld. Die Leiste steht immer oben, im Panel-Tab gibt es keine Ortswahl. Panel-Tab „Experience as numbers“ an: „Level N  aktuell / max  (noch X)“ mit Tausenderpunkten; aus: wieder Prozent. Ausrüstung: Haltbarkeit des am meisten abgenutzten Teils in %, orange unter 50, rot unter 25; nach Tod oder Reparatur ändert sie sich; Tooltip listet die abgenutzten Teile. Maus über einen Eintrag: Tooltip mit den genauen Zahlen.
 98. Erfahrung per Kill oder Quest, Geld per Kauf und Verkauf: beide Zeilen ändern sich sofort. „Money this session“ an: grünes Plus nach einem Verkauf, rotes Minus nach einem Kauf. „Money“ auf „Move earlier“: Geld steht vorn; „Hide“: weg. Taint-Log an, Postkasten, Händler, Charakterfenster je dreimal öffnen und schließen: kein Blockiert-Fenster.
 
-## Bags & Bank (S-82 bis S-85)
+## Bags & Bank (S-82 bis S-85, S-96, S-186)
 
 100. `ImprovedForever_Bags` verlinken und an, `/reload`, einmal die Bank öffnen und schließen; mit einem zweiten Charakter einloggen und dort auch; Spiel ganz beenden und neu starten: `/if bags`, Y zeigt beide Charaktere, jeder mit Taschen und Bank.
 101. Taint-Log an, Fenster offen, dann ein Spielfenster (Charakter) öffnen, mit L2/R2 hin und her, schließen; einen Kampf beginnen: das Fenster schließt; im Kampf `/if bags`: es öffnet und bleibt, mit der Maus bedienbar, nach dem Kampf mit dem Pad. Kein Blockiert-Fenster.
 102. Mit dem Pad: D-Pad über die Plätze (hoch/runter springt über Taschen-Überschriften in die richtige Spalte), der Tooltip des Spiels steht am gewählten Platz, L1/R1 Taschen/Bank, Y Charakter wählen, R3 öffnet das Wiki, B schließt. Mit der Maus: Tooltip, Mausrad, Klick aufs Porträt, mittlere Maustaste aufs Item.
 
 105. Bags & Bank offen, ohne anderes Fenster: Select: Glow und Legende weg, die Figur läuft mit dem Pad; Select noch einmal: das Fenster hat das Pad wieder, ohne dass das Spiel etwas meldet. Mit dem Charakterfenster daneben: Select gibt das Pad dorthin, L2/R2 zurück. Taschen des Spiels öffnen: links daneben ein Taschen-Knopf mit RB+LS darunter; Klick oder R1 halten + L3 öffnet Bags & Bank, L3 allein sortiert weiter. So geöffnet steht es neben den Spieltaschen und bleibt dort, auch beim Suchen darin; Knopf und Modul tragen das neue Rucksack-Symbol. Die Tastenleiste unter dem Fenster steht ganz auf dem Bildschirm (S-96).
+211. `/reload`, mit zwei Charakteren je einmal einloggen; `/if bags`, L1/R1 bis „Equipment“: jeder Platz wie im Charakterfenster, Name in Qualitätsfarbe, Platzname und Itemlevel daneben, leere Plätze mit Platzsymbol; kein Name wird vom Cursor der rechten Spalte verdeckt. D-Pad über beide Spalten: der Tooltip passt zum Platz, auf einem leeren Platz steht keiner. Y: der andere Charakter, der Reiter bleibt „Equipment“; ein Charakter, der noch nicht eingeloggt war, zeigt „Equipment not seen yet“. Bei offenem Fenster mit der Maus ein Teil im Charakterfenster ablegen: nach etwa einer Sekunde ist der Platz leer (S-186).
+212. Mit einem Charakter, der Munition nutzt, `/console scriptErrors 1`: „Equipment“ zeigt unten rechts die Munition mit ihrer Anzahl. Im Kampf schießen und looten: kein Fehlerfenster; nach dem Kampf zeigt `/if bags` das Gelootete und die neue Munitionszahl (S-186).
 
 ## Berufskarte (professions.md)
 
@@ -98,6 +100,11 @@ Der Scan geht höchstens alle 15 Minuten, also zwischen den Punkten warten.
 57. Noch nicht geladene Belohnung (frisch nach dem Einloggen): Fragezeichen-Symbol an ihrem Platz, das Raster verrutscht nicht, das echte Symbol erscheint von selbst, sobald die Daten da sind; D-Pad-Richtungen passen dabei zum Raster.
 58. Schließen und Annehmen/Abschließen mit diesen Belohnungen ohne Taint-Fehler, dreimal.
 59. `/dump GetNumQuestLogRewardFactions, GetQuestLogRewardFactionInfo` im Chat: zweimal `function` oder `nil`? Ergebnis nennen (entscheidet, ob normaler Ruf auf der Abgabe-Seite kommt). Dazu: wirken die Belohnungszeilen vollgestopft?
+
+## Immersion: Spokens Stimme beenden
+
+213. Mit dem Pad einen NPC mit mehreren Gesprächsseiten ansprechen (z. B. Hilda die Brecherin) und zügig die Optionen wählen: die Stimme der alten Seite hört beim Umblättern auf; X stoppt die Stimme auf jeder Seite, nicht nur auf der ersten. Das Gespräch mitten in einer Zeile schließen: Stille, keine weitere Zeile dieses NPC und kein Untertitel von Spoken danach.
+214. Bindings-Tab: „Spoken: stop“ und „Spoken: skip“ (Liste „Improved Forever“) auf je eine freie Taste legen, oder auf ein Rad. Während Spoken außerhalb eines Gesprächs spricht (Ort, Buch): skip beendet die Zeile und die nächste wartende beginnt, stop beendet alles. Auch im Kampf, kein Blockiert-Fenster.
 
 ## Immersion: Gruppen-Ziel und Auren
 
@@ -275,13 +282,6 @@ Erst nach einer Spielrunde mit Daten: gelootet (auch graue Items, Kräuter oder 
 209. Wie 207 starten, die Angel von Hand gegen eine Waffe tauschen: der Modus endet, sonst wird nichts angelegt; danach die Angel von Hand anlegen, R2 R2, B: die Angel bleibt in der Hand. Dann wie 207 starten und außerhalb des Kampfs sterben (Fallschaden): beim Tod bleibt die Angel in der Hand, die Waffen kommen erst nach dem Wiederbeleben zurück. Einmal zur Leiche laufen, einmal (wenn möglich) von einem Spieler wiederbeleben lassen.
 210. Nebenhandwaffe an, Taschen voll (kein Platz für sie), Angel in der Tasche: R2 R2 bringt die Fehlermeldung des Spiels, kein Modus. Über 3 s warten, Platz schaffen, die Angel von Hand anlegen: der Modus startet nicht von selbst; R2 R2, B: die Angel bleibt in der Hand.
 
-## Kampf
-
-Ein Kampf deckt mehrere Punkte ab: direkt davor einen oder mehrere Aufbauten (A) machen, dann kämpfen und auf `ADDON_ACTION_BLOCKED` achten. Jeder Punkt dreimal, in beliebigen Kämpfen. Zum Kampf vom Fenster weggehen ist erlaubt.
-
-Vor dem Kampf (A), dann ein Kampf ohne Blockade:
-
-- 69: nach den Fällen a–d des Taint-Logs (der Kampf gehört noch in dasselbe Log).
 ## Immersion: Lebenszahlen am Ziel
 
 Immersion-Einstellungen: „Target health numbers“ (Target) und „Nameplate health numbers“ (Nameplates) an.
@@ -290,6 +290,13 @@ Immersion-Einstellungen: „Target health numbers“ (Target) und „Nameplate h
 216. Einen Spieler und einen freundlichen NPC anvisieren: oben steht die Zahl bei beiden; auf der Plakette nur, wo eine Lebenslinie ist (beim NPC erst mit „Hide friendly NPC health bar“ aus). Jeden der zwei Schalter einzeln aus und an: nur seine Zahl geht und kommt, ohne `/reload`.
 217. Lesbarkeit: mit Debuffs, Zauberleiste und Bedrohungslinie unter der Plakette und mit beiden Linienhöhen auf 2 und 12 verdeckt die Zahl nichts Wichtiges. Ziel außer Reichweite: oben verblasst die Linie, die Zahl bleibt lesbar.
 
+## Kampf
+
+Ein Kampf deckt mehrere Punkte ab: direkt davor einen oder mehrere Aufbauten (A) machen, dann kämpfen und auf `ADDON_ACTION_BLOCKED` achten. Jeder Punkt dreimal, in beliebigen Kämpfen. Zum Kampf vom Fenster weggehen ist erlaubt.
+
+Vor dem Kampf (A), dann ein Kampf ohne Blockade:
+
+- 69: nach den Fällen a–d des Taint-Logs (der Kampf gehört noch in dasselbe Log).
 - 152: Mail to Bank benutzt und das Postfenster mit dem Pad geschlossen (im selben Taint-Log).
 - 165: `/console taintLog 1`, „Nameplate threat“ und „who has it“ an; nach dem Kampf arbeitet die Interaktionstaste des Pads wie immer.
 
@@ -300,10 +307,10 @@ Im Kampf:
 - 39: Restzeiten über der Buff-Leiste und auf Namensplaketten.
 - 41: in der Gruppe Ziele wechseln.
 - 47 / 65: mit vielen Auren, volle drei Zeilen, Procs kommen und gehen: keine Aura fehlt. Erwartet: der Abstand ändert sich erst nach dem Kampf, kurz darf eine vierte Zeile entstehen; ausgeblendete Zeitangaben bleiben aus, solange die Symbole eng stehen.
+- 215: beide Lebenszahlen bleiben sichtbar und laufen mit, auch nach einem Zielwechsel. Fehlt eine nur im Kampf: melden, welche.
 
 Kampfbeginn:
 
 - 32: bei offenem ImprovedForever-Fenster, vorn und im Hintergrund: es schließt ohne Blockade; im Kampf öffnet `/if addons` nicht, Hinweis im Chat.
 - 155: Einstellungsfenster offen: es schließt; nach dem Kampf der Reihe nach Menü×2, `/if` und die Taste „Toggle Improved Forever panel“. Erwartet: jeder Weg öffnet es, kein Fehlerfenster; sonst melden, welcher Weg nicht öffnet, und den Fehlertext (Foto genügt).
 - 208: im Angelmodus, mit der Angel aus der Tasche angelegt: die Waffen kommen zurück, ohne Blockade.
-- 215: beide Lebenszahlen bleiben sichtbar und laufen mit, auch nach einem Zielwechsel. Fehlt eine nur im Kampf: melden, welche.
