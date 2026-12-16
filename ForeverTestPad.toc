@@ -4,6 +4,7 @@
 ## SavedVariables: ForeverTestPadDB
 
 ForeverTestPad.lua
+Live.lua
 Probe.lua
 TestData.lua
 TestChecks.lua

@@ -10,6 +10,7 @@ function TP.Print(text)
 end
 
 function TP.Log(text)
+    TP.LiveLine(text)
     local log = ForeverTestPadDB.probe
     if #log < MAX_LOG then
         log[#log + 1] = string.format("%.2f %s", GetTime() % 1000, text)
@@ -50,6 +51,10 @@ SlashCmdList.FOREVERTESTPAD = function(msg)
         TP.ToggleTests()
         return
     end
+    if command == "live" then
+        TP.ToggleLive()
+        return
+    end
     local probe = command == "probe" and TP.probes[(name or ""):lower()]
     if probe then
         probe(arg)
@@ -58,5 +63,5 @@ SlashCmdList.FOREVERTESTPAD = function(msg)
     local names = {}
     for key in pairs(TP.probes) do names[#names + 1] = key end
     table.sort(names)
-    TP.Print("/tp tests | /tp probe " .. table.concat(names, " | "))
+    TP.Print("/tp tests | /tp live | /tp probe " .. table.concat(names, " | "))
 end
