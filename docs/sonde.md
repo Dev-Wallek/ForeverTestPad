@@ -96,6 +96,8 @@ Das Taint-Log des Spiels ist nicht nötig; blockierte Aktionen stehen im Forever
 | `/tp probe mail [Name]` | Briefkasten, Senden-Reiter offen | Hängt das erste ungebundene Item des Rucksacks per API an und trägt mit Name den Empfänger ein (`SendMailNameEditBox:SetText`, Taint-Experiment). Loggt die Namensformen und die Bankarten (S-133). |
 | `/tp probe xp` | einmal ohne, einmal mit Essens- oder XP-Buff | Loggt Erholung, Ausruhen, jede Aura mit Tooltip und die Tooltips der XP-Items (S-135). |
 | `/tp probe layer` | in Gruppe | An/aus. Loggt bei Ziel-, Gruppen- und Gebietswechsel die Server-, Instanz- und Zonen-Teile der GUID des Ziels und ob du die Gruppe leitest (S-134). |
+| `/tp probe shot` | außerhalb des Kampfs | Zeichnet oben links ein Muster aus Kästchen und zeigt den Knopf „TP: Foto“. Ein Klick macht einen Screenshot, kurz danach folgt ein zweiter ohne Klick. Das Log nennt je Versuch Ergebnis und Dauer; die Bilder zeigen, welche Kästchengröße lesbar bleibt (S-187). |
+| `/tp probe buy` | Auktionsfenster von ImprovedForever, Kaufen-Tab, ein Item mit Angeboten gewählt | An/aus. Misst, wie schnell das Auktionshaus kauft (S-211), auf die Millisekunde. **Kauft wirklich**, höchstens fünf Auktionen oder Stück, nur zum günstigsten Preis beim Start. Knöpfe: zehnmal aktualisieren; bieten ohne und mit laufender Suche (Ausrüstung) bzw. Preis fragen und 1 Stück kaufen (Ware); 60 s im vollen Takt. Solange sie läuft, sendet das Auktionsfenster nichts. |
 
 `/tp probe frame <Name>` schreibt einen Rahmen mit Ankern, Kindern und Eltern-Kette ins Log (sichtbar, Alpha, Ebene, Maus). `/tp probe watch <Name>` lässt die laufende Sonde zusätzlich jede Änderung von Sichtbarkeit und Ankern dieses Rahmens loggen.
 

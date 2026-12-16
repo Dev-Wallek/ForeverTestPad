@@ -584,3 +584,275 @@ function P.macro()
     button:SetAttribute("macrotext", text)
     Done("macro", "macrotext " .. #text .. " chars, " .. MACRO_LINES .. " lines, button shown")
 end
+
+---------------------------------------------------------------------------
+-- Data out through a screenshot: bands of cells in the screen's top left
+-- corner, one under the other, each with a cell size and either black / white
+-- cells (1 bit) or the 8 corner colours (3 bits: red, green, blue).
+---------------------------------------------------------------------------
+local SHOT_BANDS = { { 4, 1 }, { 6, 1 }, { 8, 1 }, { 8, 3 }, { 12, 3 }, { 16, 3 } } -- { cell in pixels, bits }
+local SHOT_WIDTH, SHOT_HEIGHT = 960, 96 -- of a band, in pixels
+local shotFrame, shotTries, shotAt
+local shotEvents = CreateFrame("Frame")
+
+-- The pattern's bits, the same for every reader that starts with the seed
+local function ShotBits(seed)
+    local x = seed
+    return function()
+        x = x * 16807 % 2147483647
+        return x > 1073741823 and 1 or 0
+    end
+end
+
+local function DrawShot(seed)
+    if not shotFrame then
+        shotFrame = CreateFrame("Frame", nil, UIParent)
+        shotFrame:SetFrameStrata("TOOLTIP")
+        shotFrame:SetIgnoreParentScale(true)
+        shotFrame:SetIgnoreParentAlpha(true)
+        shotFrame:SetPoint("TOPLEFT")
+        shotFrame:SetSize(SHOT_WIDTH, SHOT_HEIGHT * #SHOT_BANDS)
+        shotFrame.cells = {}
+    end
+    -- One unit is one pixel
+    shotFrame:SetScale(768 / select(2, GetPhysicalScreenSize()))
+    local bit, n = ShotBits(seed), 0
+    for band, b in ipairs(SHOT_BANDS) do
+        local size, bits = b[1], b[2]
+        for row = 0, SHOT_HEIGHT / size - 1 do
+            for col = 0, SHOT_WIDTH / size - 1 do
+                n = n + 1
+                local cell = shotFrame.cells[n]
+                if not cell then
+                    cell = shotFrame:CreateTexture(nil, "OVERLAY")
+                    cell:SetSize(size, size)
+                    cell:SetPoint("TOPLEFT", col * size, -(band - 1) * SHOT_HEIGHT - row * size)
+                    shotFrame.cells[n] = cell
+                end
+                local red = bit()
+                if bits == 3 then
+                    cell:SetColorTexture(red, bit(), bit())
+                else
+                    cell:SetColorTexture(red, red, red)
+                end
+            end
+        end
+    end
+    shotFrame:Show()
+    return n
+end
+
+local function TakeShot(how)
+    shotTries = shotTries + 1
+    shotAt = GetTime()
+    TP.Log(("shot %d: %s %s"):format(shotTries, how, date("%m%d%y_%H%M%S")))
+    Screenshot()
+end
+
+local function EndShots(text)
+    shotEvents:UnregisterAllEvents()
+    shotFrame:Hide()
+    Done("shot", text)
+end
+
+shotEvents:SetScript("OnEvent", function(_, event)
+    TP.Log(("shot %d: %s after %.2f s"):format(shotTries, event, GetTime() - shotAt))
+    if shotTries > 1 then return EndShots("done, /reload saves the log") end
+    -- The second one without a press. The file's name counts in seconds.
+    C_Timer.After(1.5, function()
+        TP.Log("shot: cells " .. DrawShot(2))
+        C_Timer.After(0.2, function()
+            local try = shotTries + 1
+            TakeShot("timer")
+            C_Timer.After(5, function()
+                if shotTries == try and shotFrame:IsShown() then EndShots("no answer without a press") end
+            end)
+        end)
+    end)
+end)
+
+function P.shot()
+    shotTries = 0
+    shotEvents:RegisterEvent("SCREENSHOT_SUCCEEDED")
+    shotEvents:RegisterEvent("SCREENSHOT_FAILED")
+    local started = debugprofilestop()
+    local cells = DrawShot(1)
+    TP.Log(("shot: screen %d x %d, cells %d, drawn in %.0f ms"):format(GetPhysicalScreenSize(), select(2, GetPhysicalScreenSize()),
+        cells, debugprofilestop() - started))
+    local button = ClickButton("ForeverTestPadProbeShot", "TP: Foto", -130)
+    button:SetScript("OnClick", function(self)
+        self:Hide()
+        TakeShot("press")
+    end)
+    Done("shot", "click the button, then wait for the second shot")
+end
+
+---------------------------------------------------------------------------
+-- How fast the auction house buys: the item open in ImprovedForever's
+-- auction window, refreshed and bought by buttons of ours, that window's
+-- own messages held meanwhile. It really buys: at most BUY_MAX auctions
+-- or units, each only at the lowest price up at the start.
+---------------------------------------------------------------------------
+local BUY_MAX, STRESS_SECONDS, ANSWER_WAIT = 5, 60, 3
+local BUY_EVENTS = { "AUCTION_HOUSE_THROTTLED_MESSAGE_SENT", "AUCTION_HOUSE_THROTTLED_MESSAGE_QUEUED",
+    "AUCTION_HOUSE_THROTTLED_MESSAGE_RESPONSE_RECEIVED", "AUCTION_HOUSE_THROTTLED_MESSAGE_DROPPED",
+    "AUCTION_HOUSE_THROTTLED_SYSTEM_READY", "ITEM_SEARCH_RESULTS_UPDATED", "COMMODITY_SEARCH_RESULTS_UPDATED",
+    "COMMODITY_PRICE_UPDATED", "COMMODITY_PRICE_UNAVAILABLE", "COMMODITY_PURCHASE_SUCCEEDED",
+    "COMMODITY_PURCHASE_FAILED", "AUCTION_HOUSE_PURCHASE_COMPLETED", "AUCTION_HOUSE_SHOW_ERROR", "AUCTION_HOUSE_CLOSED" }
+local buyFrame = CreateFrame("Frame")
+local buy                       -- the run: item, what it may spend, the refreshes to go, the module's functions to put back
+local buyButtons = {}
+
+local function BuyLog(text)
+    TP.Log(("buytest %.3f %s"):format(GetTimePreciseSec() - buy.started, text))
+end
+
+local function HouseReady()
+    return C_AuctionHouse.IsThrottledMessageSystemReady()
+end
+
+local function Refresh(why)
+    buy.askedAt, buy.sends = GetTimePreciseSec(), buy.sends + 1
+    BuyLog("refresh " .. why .. (HouseReady() and " ready" or " busy"))
+    if buy.commodity then
+        C_AuctionHouse.RefreshCommoditySearchResults(buy.itemID)
+    else
+        C_AuctionHouse.RefreshItemSearchResults(buy.key)
+    end
+end
+
+local function EndBuy(text)
+    if not buy then return end
+    buyFrame:UnregisterAllEvents()
+    buyFrame:SetScript("OnUpdate", nil)
+    buy.auction.buying, buy.window.IsShown = buy.oldBuying, buy.oldShown
+    for _, button in ipairs(buyButtons) do button:Hide() end
+    BuyLog(("end: %d refreshes, %d answered, %d dropped, %d bought"):format(buy.sends, buy.answers, buy.drops, buy.bought))
+    buy = nil
+    Done("buy", text .. ", /reload saves the log")
+end
+
+local function BuyCaption()
+    buyButtons[2]:SetText(buy.commodity and "TP: Preis fragen" or ("TP: Sofort bieten (" .. (buy.max - buy.bought) .. ")"))
+    buyButtons[3]:SetText(buy.commodity and ("TP: 1 Stück kaufen (" .. (buy.max - buy.bought) .. ")") or "TP: Suchen + bieten")
+end
+
+-- One auction of the list taken at the start, straight from the click
+local function BidNext(why)
+    local row = buy.bought < buy.max and table.remove(buy.rows, 1)
+    if not row then return TP.Print("Nichts mehr zum günstigsten Preis.") end
+    buy.bought = buy.bought + 1
+    BuyLog(("bid %s %s %d %s"):format(why, Str(row.auctionID), row.price, HouseReady() and "ready" or "busy"))
+    local ok, err = pcall(C_AuctionHouse.PlaceBid, row.auctionID, row.price)
+    if not ok then BuyLog("bid error " .. Str(err)) end
+    BuyCaption()
+end
+
+-- How long a price asked holds, also over a refresh of the listings
+local function WatchQuote()
+    local run = buy
+    local function Look()
+        if buy ~= run or not run.quote then return end
+        local left = C_AuctionHouse.GetQuoteDurationRemaining()
+        BuyLog("quote left " .. Str(left))
+        if left <= 0 then run.quote = nil return end
+        C_Timer.After(5, Look)
+    end
+    Look()
+    C_Timer.After(1, function() if buy == run and run.quote then Refresh("over a quote") end end)
+end
+
+local function Confirm()
+    if not buy.quote then return TP.Print("Erst „Preis fragen“.") end
+    if buy.quote > buy.price or buy.bought >= buy.max then
+        return Done("buy", "not bought: " .. buy.quote .. " asked, " .. buy.price .. " allowed, " .. buy.bought .. " bought")
+    end
+    buy.quote, buy.bought = nil, buy.bought + 1
+    BuyLog("confirm " .. (HouseReady() and "ready" or "busy"))
+    C_AuctionHouse.ConfirmCommoditiesPurchase(buy.itemID, 1)
+    BuyCaption()
+end
+
+local BUY_STEPS = {
+    { "TP: 10x aktualisieren", function() buy.toGo, buy.till = 10, nil end },
+    { "", function()
+        if not buy.commodity then return BidNext("alone") end
+        BuyLog("price asked " .. (HouseReady() and "ready" or "busy"))
+        C_AuctionHouse.StartCommoditiesPurchase(buy.itemID, 1)
+    end },
+    { "", function()
+        if buy.commodity then return Confirm() end
+        Refresh("before a bid")
+        BidNext("after a refresh")
+    end },
+    { "TP: 60 s Dauertakt", function() buy.toGo, buy.till = math.huge, GetTimePreciseSec() + STRESS_SECONDS end },
+    { "TP: Fertig", function() EndBuy("done") end },
+}
+
+buyFrame:SetScript("OnEvent", function(_, event, ...)
+    if event == "AUCTION_HOUSE_CLOSED" then return EndBuy("auction house closed") end
+    local text = event:gsub("AUCTION_HOUSE_", "") .. " " .. Str((...))
+    if event:find("SEARCH_RESULTS_UPDATED", 1, true) then
+        local count = buy.commodity and C_AuctionHouse.GetNumCommoditySearchResults(buy.itemID)
+            or C_AuctionHouse.GetNumItemSearchResults(buy.key)
+        text = text .. " results " .. Str(count)
+        if buy.askedAt then
+            text = text .. (" after %.3f"):format(GetTimePreciseSec() - buy.askedAt)
+            buy.askedAt, buy.answers = nil, buy.answers + 1
+        end
+    elseif event == "AUCTION_HOUSE_THROTTLED_MESSAGE_DROPPED" then
+        buy.drops = buy.drops + 1
+    elseif event == "COMMODITY_PRICE_UPDATED" then
+        buy.quote = select(2, ...)
+        text = text .. " total " .. Str(buy.quote)
+    end
+    BuyLog(text)
+    if event == "COMMODITY_PRICE_UPDATED" then WatchQuote() end
+end)
+
+local function BuyTick()
+    local now = GetTimePreciseSec()
+    if buy.till and now > buy.till then
+        buy.toGo, buy.till = 0, nil
+        Done("buy", "60 s over, " .. buy.sends .. " refreshes, " .. buy.drops .. " dropped")
+    end
+    if buy.toGo <= 0 or not HouseReady() then return end
+    if buy.askedAt and now - buy.askedAt < ANSWER_WAIT then return end
+    buy.toGo = buy.toGo - 1
+    Refresh("timed")
+    if buy.toGo == 0 then TP.Print("Aktualisieren fertig.") end
+end
+
+function P.buy()
+    if buy then return EndBuy("stopped") end
+    local IF = ImprovedForever
+    local detail = IF and IF.AuctionDetail and IF.AuctionDetail.Get()
+    if not (detail and detail.listings[1]) or InCombatLockdown() then
+        return Done("buy", "open an item with listings in the Buy tab first")
+    end
+    buy = { started = GetTimePreciseSec(), itemID = detail.itemID, key = detail.result.itemKey, commodity = detail.commodity,
+        price = detail.listings[1].unit, rows = {}, bought = 0, sends = 0, answers = 0, drops = 0, toGo = 0,
+        auction = IF.Auction, window = IF.AuctionBuy, oldBuying = IF.Auction.buying, oldShown = IF.AuctionBuy.IsShown }
+    for _, l in ipairs(detail.listings) do
+        local price = l.total or l.unit * l.count
+        if not buy.commodity and l.unit == buy.price and (l.own or 0) == 0 and #buy.rows < BUY_MAX then
+            buy.rows[#buy.rows + 1] = { auctionID = l.auctionID, price = price }
+        end
+    end
+    buy.max = buy.commodity and BUY_MAX or #buy.rows
+    -- That window's refreshes wait while a buy is under way, and it hears the answers only while shown
+    buy.auction.buying = function() return true end
+    buy.window.IsShown = function() return false end
+    for _, event in ipairs(BUY_EVENTS) do pcall(buyFrame.RegisterEvent, buyFrame, event) end
+    buyFrame:SetScript("OnUpdate", BuyTick)
+    for i, step in ipairs(BUY_STEPS) do
+        local button = ClickButton("ForeverTestPadProbeBuy" .. i, step[1], -100 - i * 32)
+        button:SetScript("OnClick", step[2])
+        buyButtons[i] = button
+    end
+    BuyCaption()
+    BuyLog(("item %d %s, %d at %d each, %.0f fps"):format(buy.itemID, buy.commodity and "commodity" or "gear", buy.max,
+        buy.price, GetFramerate()))
+    TP.Print(("Tempo-Test: kauft höchstens %d Stück zu je %s."):format(buy.max, GetCoinTextureString and GetCoinTextureString(buy.price)
+        or (buy.price .. " Kupfer")))
+end
