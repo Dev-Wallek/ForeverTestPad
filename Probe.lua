@@ -856,3 +856,108 @@ function P.buy()
     TP.Print(("Tempo-Test: kauft höchstens %d Stück zu je %s."):format(buy.max, GetCoinTextureString and GetCoinTextureString(buy.price)
         or (buy.price .. " Kupfer")))
 end
+
+---------------------------------------------------------------------------
+-- Many items looked up in one message (SearchForItemKeys), with the items
+-- of the list on screen: how many it takes, how fast it answers, whether
+-- it runs into the limit of 100 searches a minute. Before that, whether a
+-- commodity names its price without its own search. Buys nothing.
+---------------------------------------------------------------------------
+local KEY_STEPS, KEY_SECONDS, KEY_WAIT = { 1, 10, 50, 100 }, 75, 5
+local KEY_EVENTS = { "AUCTION_HOUSE_BROWSE_RESULTS_UPDATED", "AUCTION_HOUSE_BROWSE_RESULTS_ADDED",
+    "AUCTION_HOUSE_BROWSE_FAILURE", "AUCTION_HOUSE_THROTTLED_MESSAGE_DROPPED", "AUCTION_HOUSE_SHOW_ERROR",
+    "COMMODITY_PRICE_UPDATED", "COMMODITY_PRICE_UNAVAILABLE", "AUCTION_HOUSE_CLOSED" }
+local keyFrame = CreateFrame("Frame")
+local keyRun            -- the run: the keys, the steps to go, what is asked and since when
+
+local function KeyLog(text)
+    TP.Log(("keytest %.3f %s"):format(GetTimePreciseSec() - keyRun.started, text))
+end
+
+local function EndKeys(text)
+    if not keyRun then return end
+    keyFrame:UnregisterAllEvents()
+    keyFrame:SetScript("OnUpdate", nil)
+    keyRun.auction.buying = keyRun.oldBuying
+    KeyLog(("end: %d sent, %d answered, %d dropped"):format(keyRun.sends, keyRun.answers, keyRun.drops))
+    keyRun = nil
+    Done("keys", text .. ", /reload saves the log")
+end
+
+local function AskKeys(count)
+    local keys = {}
+    for i = 1, math.min(count, #keyRun.keys) do keys[i] = keyRun.keys[i] end
+    keyRun.askedAt, keyRun.sends = GetTimePreciseSec(), keyRun.sends + 1
+    KeyLog("ask " .. #keys)
+    C_AuctionHouse.SearchForItemKeys(keys, { { sortOrder = Enum.AuctionHouseSortOrder.Price, reverseSort = false } })
+end
+
+keyFrame:SetScript("OnEvent", function(_, event, ...)
+    if event == "AUCTION_HOUSE_CLOSED" then return EndKeys("auction house closed") end
+    local text = event:gsub("AUCTION_HOUSE_", "") .. " " .. Str((...))
+    if event:find("COMMODITY", 1, true) then
+        text = text .. " total " .. Str((select(2, ...)))
+        keyRun.quoteAt = nil
+        C_AuctionHouse.CancelCommoditiesPurchase()
+    elseif event:find("BROWSE", 1, true) then
+        local rows = C_AuctionHouse.GetBrowseResults()
+        local first = rows[1]
+        text = text .. (" rows %d full %s first %s x %s"):format(#rows, Str(C_AuctionHouse.HasFullBrowseResults()),
+            Str(first and first.minPrice), Str(first and first.totalQuantity))
+        if keyRun.askedAt then
+            text = text .. (" after %.3f"):format(GetTimePreciseSec() - keyRun.askedAt)
+            keyRun.askedAt, keyRun.answers = nil, keyRun.answers + 1
+        end
+    elseif event == "AUCTION_HOUSE_THROTTLED_MESSAGE_DROPPED" then
+        keyRun.drops = keyRun.drops + 1
+    end
+    KeyLog(text)
+end)
+
+local function KeyTick()
+    local now = GetTimePreciseSec()
+    if keyRun.quoteAt then
+        if now - keyRun.quoteAt < KEY_WAIT then return end
+        KeyLog("no price without a search")
+        keyRun.quoteAt = nil
+        C_AuctionHouse.CancelCommoditiesPurchase()
+    end
+    if keyRun.askedAt and now - keyRun.askedAt < KEY_WAIT then return end
+    if not HouseReady() then return end
+    local count = table.remove(keyRun.steps, 1)
+    if count then return AskKeys(count) end
+    keyRun.till = keyRun.till or now + KEY_SECONDS
+    if now > keyRun.till then return EndKeys("done") end
+    AskKeys(20)
+end
+
+function P.keys()
+    if keyRun then return EndKeys("stopped") end
+    local IF = ImprovedForever
+    local rows = C_AuctionHouse.GetBrowseResults()
+    if not (IF and IF.Auction and rows and #rows >= 20) or InCombatLockdown() then
+        return Done("keys", "show a category with at least 20 items in the Buy tab first")
+    end
+    keyRun = { started = GetTimePreciseSec(), keys = {}, steps = {}, sends = 0, answers = 0, drops = 0,
+        auction = IF.Auction, oldBuying = IF.Auction.buying }
+    for i = 1, math.min(#rows, 100) do keyRun.keys[i] = rows[i].itemKey end
+    for _, count in ipairs(KEY_STEPS) do
+        for _ = 1, 3 do keyRun.steps[#keyRun.steps + 1] = count end
+    end
+    -- That window's background waits while a buy is under way
+    IF.Auction.buying = function() return true end
+    for _, event in ipairs(KEY_EVENTS) do pcall(keyFrame.RegisterEvent, keyFrame, event) end
+    keyFrame:SetScript("OnUpdate", KeyTick)
+    KeyLog("keys " .. #keyRun.keys)
+    -- Asked in the command itself: a price needs the player's own key press
+    for _, row in ipairs(rows) do
+        local info = C_AuctionHouse.GetItemKeyInfo(row.itemKey)
+        if info and info.isCommodity then
+            keyRun.quoteAt = GetTimePreciseSec()
+            KeyLog("price asked without a search " .. row.itemKey.itemID)
+            C_AuctionHouse.StartCommoditiesPurchase(row.itemKey.itemID, 1)
+            break
+        end
+    end
+    TP.Print("Läuft rund 90 Sekunden, kauft nichts. Auktionshaus offen lassen, nichts anklicken.")
+end
