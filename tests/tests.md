@@ -153,7 +153,7 @@ Der Scan geht höchstens alle 15 Minuten, also zwischen den Punkten warten.
 
 ## Improved-Forever-Rad (S-108)
 
-118. Wheels-Tab, Rad „Improved Forever“: zeigt die fünf Fenster wie bisher; einen Slot mit A auf „Minimap labels“ oder „Reload“ setzen, einen mit Y leeren, Rad im Spiel öffnen: es zeigt genau diese Slots und der gewählte tut, was er soll; Y gehalten setzt auf die fünf Fenster zurück. Die Liste rechts enthält nur Improved-Forever-Funktionen, die Peek map darunter.
+118. Wheels-Tab, Rad „Improved Forever“: zeigt die fünf Fenster wie bisher; einen Slot mit A auf „Reload“ setzen, einen mit Y leeren, Rad im Spiel öffnen: es zeigt genau diese Slots und der gewählte tut, was er soll; Y gehalten setzt auf die fünf Fenster zurück. Die Liste rechts enthält nur Improved-Forever-Funktionen, die Peek map darunter.
 
 ## Peek map als Aktion (S-104, S-105)
 
@@ -204,7 +204,7 @@ Vorher den Ordner `ImprovedForever_Threat` in den AddOns-Ordner verlinken.
 151. General-Tab, „Mail“: „Bank character“ zeigt nur deine Charaktere auf diesem Realm und dieser Seite; einen wählen. Am Briefkasten, Senden-Reiter: rechts neben dem Empfänger „Bank: <Name>“. Bindings-Tab: „Mail to Bank“ (Liste „Bags“) auf eine Taste legen; sie legt das Taschen-Item unter dem Cursor in den nächsten freien Platz, Strg + Rechtsklick ebenso; mit gehaltener Schulter- oder Triggertaste tut die Taste nichts; nichts wird verschickt. Einen zweiten Charakter auf einem anderen Realm oder der anderen Seite einloggen: dort ist kein Bank-Twink gewählt. Beim 13. Item steht im Chat „The mail is full (12 items).“ „Mail to Bank“ aus: Taste und Klick tun nichts, der Hinweis ist weg.
 152. `/console taintLog 1`. Ein Item mit „Mail to Bank“ anhängen, Namen eintippen, mit dem Knopf des Spiels senden, Postfenster mit dem Pad schließen; dann Kampf (unter „Kampf“).
 153. Panel-Tab, „Rested“: ein Charakter unter der Höchststufe mit voller Erholung einloggen: eine Zeile im Chat („Your rested experience is full …“), der XP-Baustein endet auf „(full)“; mit „Rested tips“ an steht ein Tipp dahinter. Mit einem Charakter ohne volle Erholung `/logout` außerhalb von Gasthaus und Stadt: eine Zeile im Chat (abbrechen); im Gasthaus: keine. „Rested reminders“ aus: keine Zeilen.
-154. Überwachte Tasten, je einmal: Schrott markieren (L2 + L3 auf ein Taschen-Item), Sell All Junk per Taste beim Händler, Minikarten-Namen per Taste, Fischsammlung per Taste, Recent loot per Taste, Chat-Tastatur per Taste, Destroy (R2 + R3 bei offener Tasche): jede tut, was sie soll, genau einmal je Druck; die Taste tut daneben weiter ihr Eigenes. Dabei `/if perf 20`: in der Liste stehen Zeilen „key watch: …“ (Destroy liest seine Taste selbst und hat keine).
+154. Überwachte Tasten, je einmal: Schrott markieren (L2 + L3 auf ein Taschen-Item), Sell All Junk per Taste beim Händler, Fischsammlung per Taste, Chat-Tastatur per Taste, Destroy (R2 + R3 bei offener Tasche): jede tut, was sie soll, genau einmal je Druck; die Taste tut daneben weiter ihr Eigenes. Dabei `/if perf 20`: in der Liste stehen Zeilen „key watch: …“ (Destroy liest seine Taste selbst und hat keine).
 
 ## Einstellungsfenster nach dem Kampf (S-149)
 
@@ -302,9 +302,15 @@ Vorher den Ordner `ImprovedForever_Threat` in den AddOns-Ordner verlinken.
 
 ## QuestieDB (S-198)
 
-252. Ohne QuestieDB: Wiki-Seite eines Gegenstands, eines NPCs und einer Quest, Wiki-Suche, Rares auf der Karte, Questnamen an der Minimap, Porträts in Journal und Buch: wie vorher, kein Fehlerfenster.
+252. Ohne QuestieDB: Wiki-Seite eines Gegenstands, eines NPCs und einer Quest, Wiki-Suche, Rares auf der Karte, Porträts in Journal und Buch: wie vorher, kein Fehlerfenster.
 253. Mit QuestieDB (Ordner `QuestieDB` aus `QuestieDB-1.1.15-Forever.zip`, GitHub `Questie/QuestieDB`): dasselbe. Die Wiki-Einstellungen nennen QuestieDB als installiert; Namen deutsch; Kräuter, Erze und Fischschwärme unter eigener Überschrift, nicht bei den Truhen.
 254. Ruckler: mit QuestieDB nach dem Einloggen zum ersten Mal Taschen, Karte mit Rares, Wiki-Suche und eine NPC-Seite öffnen. Notieren, wo das Spiel spürbar hängt.
+
+## Entfernt: Recent Loot, Minimap-Beschriftungen, Texturen (S-276 bis S-278)
+
+256. Eckige Minikarte an und aus, Zoom, Drehen: sieht aus und verhält sich wie vorher; der Minimap-Tab zeigt keine Beschriftungen, Alarme und „Your skills“ mehr. Wiki-Seite eines Krauts und eines Erzes: unter eigener Überschrift wie vorher.
+257. Mit den alten SavedVariables einloggen, `/console scriptErrors 1`: kein Fehlerfenster. Touchpad-Ecken und Panel-Slot 6, die auf Recent Loot oder die Minimap-Punkte zeigten, sind frei; Recent Loot erscheint nirgends mehr (Panel, Interface-Editor, Einführung).
+258. Nach `/reload` jedes Modul einmal öffnen (Einstellungsfenster mit allen Tabs, Rad, Rad-Editor, Belegungen, Wiki, Karte, Auktionsfenster, Taschen): kein Symbol fehlt, kein grünes Quadrat statt einer Textur.
 
 ## Journal: Ledger (`feat/journal-ledger`)
 
