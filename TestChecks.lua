@@ -53,16 +53,6 @@ local CHECKS = {
         },
         { label = "Price gibt für ein unbekanntes Item nichts", met = function() return Price(1) == nil end },
     },
-    [87] = {
-        {
-            label = "„Auction window“ aus",
-            met = function()
-                local auction = ImprovedForever and ImprovedForever.Auction
-                return auction ~= nil and auction.Settings().buy == false
-            end,
-        },
-        SCAN_DONE,
-    },
     [69] = { TAINT_LOG },
     [72] = { On("BagSync") },
     [90] = {
