@@ -278,6 +278,33 @@ Vorher den Ordner `ImprovedForever_Threat` in den AddOns-Ordner verlinken.
 231. Kauftempo: eine Ware fünfmal schnell hintereinander kaufen, dann fünf gleiche Auktionen Ausrüstung (R2 halten, A tippen): kein „Getting ready...“, das Gekaufte verschwindet sofort aus der Liste, kein „Searching...“ dazwischen. Steigt der Preis gerade, fragt ein Fenster nach (A kauft, B nicht).
 232. Sonde Merkliste: `/reload`, im Kaufen-Tab eine Kategorie mit vielen Waren zeigen, `/tp probe keys`, rund 90 s nichts anklicken, bis „done“ im Chat steht, dann `/reload`. Kauft nichts. Notieren: kam eine Fehlermeldung?
 
+## Abtrennung: Rad, Belegung, Immersion (S-191, S-192, S-196, S-197)
+
+237. Rad im Kampf: einen Zauber mit Abklingzeit ins Rad legen, in den Kampf gehen, das Rad öffnen, danach ein zweites Rad. Die Symbole stimmen, ein Wisch läuft, kein Fehlerfenster.
+238. Einstellungsfenster: eine Aktion auf X oder Y legen, das Einstellungsfenster öffnen. Die Taste tut im Fenster weiter ihre Fensteraufgabe; nach dem Schließen wirkt die Aktion wieder.
+239. Ränge: einen Zauber mit zwei Rängen auf zwei Tasten legen, einmal Rang 1, einmal „Highest“. Auf der Karte Y: beide Tasten sind frei. Rang 1 binden: wirkt Rang 1; „Highest“ und alte Tasten wirken den höchsten, auch nachdem ein neuer Rang gelernt wurde. Einen niedrigeren Rang auf eine R3-Kombination legen, neu einloggen: der erste Druck wirkt diesen Rang.
+240. Ränge, Sonderfälle: die Taste eines Zaubers mit nur einem bekannten Rang wurde von einem anderen Charakter an den Rang gebunden: die Karte zeigt die Taste, Y gibt sie frei. „Highest“ auf der Kreuzleiste, dann den obersten Rang auf eine andere Taste legen: die Kreuzleiste bleibt. Eine Tastenkachel mit gewähltem Rang auf eine andere Taste ziehen: sie wirkt weiter diesen Rang.
+241. Zauberstab: Wand Shoot an, auf L2 + X ein Makro auf Seite 1 der Leiste, ein anderes Makro auf Seite 2, ein Zauber auf Seite 3, auf R2 + X ein Makro. Auf einen Gegner, im Kampf die Seite wechseln: jeder Druck führt aus, was die gezeigte Seite hält (Seite 3: der Zauber).
+242. Kombination: eine R3-Kombination auf ein eigenes Rad legen, mit einem anderen Charakter einloggen und zurück: sie ist noch da. Beim Binden erst R3, dann L2 wählen: gebunden wird L2 + R3.
+243. Makro-Abklingzeit: ein Makro, das einen Zauber mit Abklingzeit wirkt, auf die Leiste des Pads legen und im Kampf nutzen: die Abklingzeit läuft auf der Kachel.
+244. Quest-Zeichen: einen Gegner einer Quest im Log anvisieren oder in seine Nähe gehen: ein goldenes „!“ links vor seinem Namen, ohne Überlappung mit einem Zielmarker. Quest erledigt oder abgebrochen: weg. Schalter „Quest mark“ aus: weg.
+245. Chat: „Chat fades when idle“ aus: der Chat bleibt, wie ihn das Spiel zeichnet; an: er blendet wieder aus.
+246. Questkarten sortieren: mit mindestens vier verfolgten Quests „Sort quests“ nacheinander auf jede Einstellung: erwartete Reihenfolge, die fokussierte Quest oben. „Completed quests“ oben, unten, „Keep in place“. „by Distance“ und zu einer anderen Quest reiten: die Reihenfolge folgt in wenigen Sekunden. L1 + R1 + Steuerkreuz hoch: solange der Cursor auf den Karten ist, ändert sich nichts. Die vorher gewählte Sortierung ist noch gesetzt, an zwei Charakteren.
+247. Ohne Immersion: Immersion in der Addon-Liste aus, `/reload`: der Tracker des Spiels zeigt sich, mit Maus und Pad bedienbar, lässt sich schließen.
+248. Mit Immersion: Questkarten oben links, vom Tracker des Spiels nichts. „Quest cards“ aus: Tracker zurück; an: weg; Edit-Modus: Tracker zeigt sich. Steuerkreuz hoch auf den Tracker, dann B: kein Fehler, kein Cursor bleibt. Angelansicht an und aus: der Tracker erscheint nicht. Ein erfülltes Questziel spielt den Ton einmal, mit „Objective complete sound“ aus nicht.
+
+## Junk und Händlerpreis (S-193)
+
+249. Junk-Einstellungen, „Keep for quests to come“: ein Gegenstand für eine noch nicht angenommene Quest wird mit dem Schalter an behalten, aus normal beurteilt; der Tooltip nennt die Quest in beiden Fällen. Für eine angenommene Quest bleibt er immer.
+250. Verkaufen-Tab: einen eigenen Preis unter dem Händlerpreis setzen. Die rote Zeile passt in den Rahmen und überdeckt nichts; R2 + A fragt nach, B stellt nichts ein, A stellt zum gezeigten Preis ein. Dasselbe mit der Maus. R2 + A zweimal schnell: die Frage bleibt, nichts wird eingestellt; ein weiterer Druck stellt ein.
+251. Taschen öffnen und schließen, einzeln und kombiniert: Pfeile, Junk-Münzen und das Leuchten neuer Beute stimmen, kein Fehlerfenster.
+
+## QuestieDB (S-198)
+
+252. Ohne QuestieDB: Wiki-Seite eines Gegenstands, eines NPCs und einer Quest, Wiki-Suche, Rares auf der Karte, Questnamen an der Minimap, Porträts in Journal und Buch: wie vorher, kein Fehlerfenster.
+253. Mit QuestieDB (Ordner `QuestieDB` aus `QuestieDB-1.1.15-Forever.zip`, GitHub `Questie/QuestieDB`): dasselbe. Die Wiki-Einstellungen nennen QuestieDB als installiert; Namen deutsch; Kräuter, Erze und Fischschwärme unter eigener Überschrift, nicht bei den Truhen.
+254. Ruckler: mit QuestieDB nach dem Einloggen zum ersten Mal Taschen, Karte mit Rares, Wiki-Suche und eine NPC-Seite öffnen. Notieren, wo das Spiel spürbar hängt.
+
 ## Journal: Ledger (`feat/journal-ledger`)
 
 Erst nach einer Spielrunde mit Daten: gelootet (auch graue Items, Kräuter oder Erz, Münzen), eine Quest mit Goldbelohnung abgegeben, etwas beim Händler verkauft und repariert, wenn möglich eine Auktion verkauft und das Gold aus der Post geholt.
