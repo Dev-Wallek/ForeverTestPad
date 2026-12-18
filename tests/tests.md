@@ -277,6 +277,7 @@ Vorher den Ordner `ImprovedForever_Threat` in den AddOns-Ordner verlinken.
 236. Logs ohne `/reload`: Spiel neu starten (neue Datei), `/tp live`, `/tp probe lines 1000`, etwa eine halbe Minute warten, bis nichts mehr aufblitzt, `/tp live` (schaltet aus). Beim Spielen oben links das Muster beachten: stört das Aufblitzen oder ruckelt es? Danach Bescheid geben, Claude liest die Bilder: alle 1000 Zeilen müssen da sein.
 231. Kauftempo: eine Ware fünfmal schnell hintereinander kaufen, dann fünf gleiche Auktionen Ausrüstung (R2 halten, A tippen): kein „Getting ready...“, das Gekaufte verschwindet sofort aus der Liste, kein „Searching...“ dazwischen. Steigt der Preis gerade, fragt ein Fenster nach (A kauft, B nicht).
 232. Sonde Merkliste: `/reload`, im Kaufen-Tab eine Kategorie mit vielen Waren zeigen, `/tp probe keys`, rund 90 s nichts anklicken, bis „done“ im Chat steht, dann `/reload`. Kauft nichts. Notieren: kam eine Fehlermeldung?
+255. Unterbieten (S-268): im Verkaufen-Tab ein Item mit vielen Stück zum billigsten Preis wählen (z. B. Deviatfisch): „Undercut“ liegt unter dem billigsten Angebot, kein „Left out … far under the rest“ bei Preisen dicht beieinander.
 
 ## Abtrennung: Rad, Belegung, Immersion (S-191, S-192, S-196, S-197)
 
