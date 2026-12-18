@@ -4,7 +4,7 @@ Kurzfassung von `tests.md`, geordnet nach dem, was ein Test freischaltet. Die Nu
 
 | # | Tests | Was zu tun ist | Schaltet frei |
 |---|---|---|---|
-| 1 | 255, 257, 258, 92, 237–254 | Abtrennung und Entfernen im Spiel: Rad, Ränge, Zauberstab, Immersion, Questkarten, Junk-Schalter, Warnung unter Händlerpreis, Daten aus QuestieDB (mit und ohne); alte SavedVariables ohne Fehler, kein Symbol fehlt, eckige Minikarte | S-191 bis S-198 und S-276 bis S-278 im Spiel fertig |
+| 1 | 255, 257, 258, 92, 260–264, 237–254 | Abtrennung und Entfernen im Spiel (auch Rauten-Leiste, Plaketten nach Spieloptionen, Angel-Chat, Atem, Räder ohne Group): Rad, Ränge, Zauberstab, Immersion, Questkarten, Junk-Schalter, Warnung unter Händlerpreis, Daten aus QuestieDB (mit und ohne); alte SavedVariables ohne Fehler, kein Symbol fehlt, eckige Minikarte | S-191 bis S-198, S-276 bis S-278 und S-289 bis S-296 im Spiel fertig |
 | 2 | 224–229 | Auktionsfenster: je ein Item mit Maus und Pad einstellen und wieder abbrechen; Filterleiste auf, jeder Haken wirkt sofort, zu; Tab „Settings“; „My sales“; Ränder ansehen; „Add Task“ im Berufsfenster mit R2 + A | S-258, S-259, S-221, S-222 |
 | 3 | 181, 182, 184, 230, 233, 234, 235, 161, 259 | Kaufen-Ansicht: Ware über „All“, 5 und eigene Menge, je mit Maus und Pad; Ausrüstung mehrmals hintereinander; „Below vendor price“ aus der Liste; Deal-Listen und Watchlist mit Maus und Pad; Schnäppchen-Abzeichen bei fallendem und stabilem Preis | S-257, S-262, S-265, S-284 |
 | 4 | 236, 232 (beide zuerst), 231 | Sonden: Live-Log ohne `/reload`, Merkliste in einer Anfrage, Kauftempo | S-260, S-266, debug-live |

@@ -255,6 +255,14 @@ Das Spiel einmal ganz neu starten (neue Dateien). Der Schadensmesser des Spiels 
 94. `/reload`, `/tp tests`: das Fenster zeigt Test 86 (oder den ersten offenen aus `next-tests.md`), Esc schließt es; mit dem Pad: Cursor auf den Knöpfen, A drückt, rechter Stick scrollt den Text. Start: die Haken kommen, das Band oben erscheint bei geschlossenem Fenster. Screenshot: Fenster kurz weg, Bild im Ordner `Screenshots`. Überspringen springt zum nächsten. `/reload`; ich lese das Ergebnis mit `tools/test_results.lua`. Test-Fenster: Select gibt das Pad frei, das Fenster bleibt gedimmt stehen und sagt „Pad frei: Select 1 s halten holt es zurück“; du steuerst normal (Kamera, Laufen, Menüs). Select 1 s halten: das Fenster hat das Pad wieder (A, X, Y, B wirken dort). Melden, falls Select selbst im Spiel etwas öffnet, das stört.
 236. Logs ohne `/reload`: Spiel neu starten (neue Datei), `/tp live`, `/tp probe lines 1000`, etwa eine halbe Minute warten, bis nichts mehr aufblitzt, `/tp live` (schaltet aus). Beim Spielen oben links das Muster beachten: stört das Aufblitzen oder ruckelt es? Danach Bescheid geben, Claude liest die Bilder: alle 1000 Zeilen müssen da sein.
 
+## Entfernt und umgebaut (S-289 bis S-296)
+
+260. Mit den alten SavedVariables einloggen, `/console scriptErrors 1`: kein Fehlerfenster. Rauten-Leiste: alle Kacheln sind Rauten, Abstände und Ränder wie vorher, der Interface-Editor bietet keinen Stil „Square“ oder „Circle“ mehr; Einführung einmal öffnen und schließen.
+261. Namensplaketten: in den Spieloptionen Zauberleisten, Bedrohung, Debuffs, Klassenfarben und freundliche NPCs je einmal aus und wieder an. Unsere Plaketten folgen jeder Option sofort; der Immersion-Tab hat diese fünf Schalter nicht mehr.
+262. Angeln mit Immersion an: der Angel-Chat steht beim Stringer, gedimmt, neue Zeilen kommen an; nach dem Angeln ist der normale Chat wie vorher. Schalter „Chat“ im Angel-Tab aus: kein Angel-Chat.
+263. Atem: tauchen, bis die Atemleiste läuft, auftauchen, an der Oberfläche schwimmen, an Land gehen. Atemanzeige und Schwimmhaltung erscheinen und verschwinden zur rechten Zeit. Dabei `/if perf 20`: ohne Wasser kein Eintrag für Atem.
+264. Räder: L1 ohne eigene Belegung öffnet das Rad des Spiels; die R3-Kombis öffnen ihre Räder; Rad-Editor öffnen, ein Rad ausblenden und wieder zeigen; kein Quest-Items- oder Group-Rad mehr, keine Fehler im Kampf (Taint-Log an).
+
 ## Kampf
 
 Ein Kampf deckt mehrere Punkte ab: direkt davor einen oder mehrere Aufbauten (A) machen, dann kämpfen und auf `ADDON_ACTION_BLOCKED` achten. Jeder Punkt dreimal, in beliebigen Kämpfen. Zum Kampf vom Fenster weggehen ist erlaubt.
