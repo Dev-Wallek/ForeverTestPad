@@ -961,3 +961,51 @@ function P.keys()
     end
     TP.Print("Läuft rund 90 Sekunden, kauft nichts. Auktionshaus offen lassen, nichts anklicken.")
 end
+
+---------------------------------------------------------------------------
+-- Versions of gear in the scan image: for 20 gear items with several
+-- listings, every listing's price, link and item level, and the rows of the
+-- Buy tab's list with their itemKey. Shows what tells versions apart there.
+---------------------------------------------------------------------------
+local VERSION_ITEMS, VERSION_LISTINGS, VERSION_ROWS = 20, 8, 40
+
+function P.versions()
+    local AH = C_AuctionHouse
+    local total = AH.GetNumReplicateItems() or 0
+    if total == 0 then return Done("versions", "open the auction house and wait for the scan first") end
+    local byItem, picked = {}, {}
+    for i = 0, total - 1 do
+        local _, _, count, _, _, _, _, _, _, buyout, _, _, _, _, _, _, itemID = AH.GetReplicateItemInfo(i)
+        local classID = itemID and select(6, GetItemInfoInstant(itemID))
+        -- (2 weapon, 4 armor)
+        if (classID == 2 or classID == 4) and buyout and buyout > 0 and count and count > 0 then
+            local list = byItem[itemID]
+            if not list then
+                list = {}
+                byItem[itemID] = list
+            end
+            list[#list + 1] = { i, buyout / count }
+        end
+    end
+    for itemID, list in pairs(byItem) do
+        if #list >= 2 and #picked < VERSION_ITEMS then picked[#picked + 1] = itemID end
+    end
+    for _, itemID in ipairs(picked) do
+        local list = byItem[itemID]
+        table.sort(list, function(a, b) return a[2] < b[2] end)
+        for n = 1, math.min(#list, VERSION_LISTINGS) do
+            local link = AH.GetReplicateItemLink(list[n][1])
+            local level = link and GetDetailedItemLevelInfo(link)
+            TP.Log(("versions item %d of %d listings: %d each, level %s, %s"):format(itemID, #list,
+                math.floor(list[n][2]), Str(level), Str(link and link:gsub("|", "||"))))
+        end
+    end
+    local rows = AH.GetBrowseResults() or {}
+    for i = 1, math.min(#rows, VERSION_ROWS) do
+        local key = rows[i].itemKey
+        TP.Log(("versions row item %d level %s suffix %s pet %s: from %s, %s listed"):format(key.itemID,
+            Str(key.itemLevel), Str(key.itemSuffix), Str(key.battlePetSpeciesID), Str(rows[i].minPrice),
+            Str(rows[i].totalQuantity)))
+    end
+    Done("versions", #picked .. " gear items, " .. math.min(#rows, VERSION_ROWS) .. " list rows, /reload saves the log")
+end
