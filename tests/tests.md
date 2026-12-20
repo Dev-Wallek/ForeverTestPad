@@ -240,6 +240,12 @@ Das Geldbuch hat noch kein Fenster (kommt mit „Finanzen“); ich lese es nach 
 277. Ein Abend normal spielen, dabei möglichst: Münzen looten, Quest mit Gold abgeben, beim Händler verkaufen (einzeln und „Allen Plunder verkaufen“), etwas zurückkaufen, kaufen, alles reparieren und einzeln reparieren, beim Lehrer lernen, fliegen, Post mit Gold an einen eigenen Twink und an einen fremden Spieler schicken, Gold aus der Post holen, mit jemandem handeln; Friseur oder Gildenbank, falls es sie in Forever gibt (bitte sagen, ob ja). Danach `/reload` und Bescheid geben: „unknown“ liegt unter 1 % der Bewegungen, jede Handlung steht unter ihrer Quelle, Gold an den Twink als „transfer“ (beim Twink nach dem Abholen plus).
 278. Erster Login je Charakter mit dem neuen Stand: kein Fehlerfenster; nach `/reload` stehen im Geldbuch die alten Journal-Tage als Tagessummen, auch der heutige, falls an dem Tag schon mit dem alten Stand gespielt wurde. Zweiter `/reload`: nichts kommt doppelt dazu.
 
+279. Auktionen im Geldbuch (S-231): je ein Item einstellen, das sofort verkauft wird, eines, das offline verkauft wird (ausloggen, später einloggen, erst Auktionshaus, dann Briefkasten), eines, das abläuft, eines abbrechen, eine Ware in Teilen verkaufen (wenn möglich), etwas kaufen. Danach `/reload` und Bescheid geben: jede Auktion endet genau einmal (Verkauf mit Preis, Anteil des Hauses und zurückgegebener Gebühr; Ablauf; Abbruch), mit Item, Menge und Haus.
+
+## Schaden (S-234)
+
+280. `ImprovedForever_Damage` verlinken und an, `/reload`, ein paar Kämpfe. `/if damage`, Taste „Damage“ oder Rad-Eintrag „Damage“ öffnet das Fenster: links die Kämpfe (Gegner, Stufe, Schaden pro Sekunde, goldener Stern beim besten gegen diesen Gegner), rechts die Zauber des gewählten Kampfs mit dem Vergleich zum besten; Y wechselt zur Reise (Schaden pro Sekunde je Stufe 1–60), L1/R1 blättert die Zauber. Mit Maus und Pad; Ränder ansehen: nichts ragt über den Rahmen, nichts liegt auf einer Rahmenlinie. Ein Gruppenkampf, der nach deinem Teil weiterläuft, steht nur einmal da.
+
 ## Journal: Ledger
 
 Erst nach einer Spielrunde mit Daten: gelootet (auch graue Items, Kräuter oder Erz, Münzen), eine Quest mit Goldbelohnung abgegeben, etwas beim Händler verkauft und repariert, wenn möglich eine Auktion verkauft und das Gold aus der Post geholt.
