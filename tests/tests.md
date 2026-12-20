@@ -247,6 +247,12 @@ Das Geldbuch hat noch kein Fenster (kommt mit „Finanzen“); ich lese es nach 
 
 280. `ImprovedForever_Damage` verlinken und an, `/reload`, ein paar Kämpfe. `/if damage`, Taste „Damage“ oder Rad-Eintrag „Damage“ öffnet das Fenster: links die Kämpfe (Gegner, Stufe, Schaden pro Sekunde, goldener Stern beim besten gegen diesen Gegner), rechts die Zauber des gewählten Kampfs mit dem Vergleich zum besten; Y wechselt zur Reise (Schaden pro Sekunde je Stufe 1–60), L1/R1 blättert die Zauber. Mit Maus und Pad; Ränder ansehen: nichts ragt über den Rahmen, nichts liegt auf einer Rahmenlinie. Ein Gruppenkampf, der nach deinem Teil weiterläuft, steht nur einmal da.
 
+## Finanzen und Tagebuch (S-233, S-235, S-305)
+
+282. `ImprovedForever_Finances` verlinken und an, `/reload`. `/if finances`, Taste „Finances“ oder Rad-Eintrag öffnet das Fenster: oben Filter und Zeitraum (7 / 30 Tage / alles), Summenkopf, Balken je Quelle; A öffnet eine Quelle mit ihren Buchungen, B zurück. Pad: hoch/runter Zeile, LB/RB Seite, links/rechts Zeitraum, Y Filter, X dieser oder alle Charaktere. Mit der Maus ebenso. Ein frischer Zeitraum ohne Buchungen: der Hinweis „Nothing booked“, ein Klick darauf tut nichts. Ränder: nichts ragt über den Rahmen.
+283. `ImprovedForever_Diary` verlinken und an, `/reload`, ein Abend mit Stufe, Quest, Zonenwechsel, gutem Loot. `/if diary`, Taste „Diary“ oder Rad-Eintrag: links die Tage mit Kurzinfo, rechts die Zeitleiste des Tages (Stufe, Quests, Orte, Tode, Loot ab grün). Mit Maus und Pad; Ränder prüfen.
+284. Nach 282 und 283 jeden Charakter einmal einloggen: die alten Journal-Tage stehen im Tagebuch (alte Tage mit ihren Quests und Orten) und in der Reise des Schadensfensters (Werte auf alten Stufen). Danach Bescheid geben: erst dann darf das Journal weg (S-236).
+
 ## Journal: Ledger
 
 Erst nach einer Spielrunde mit Daten: gelootet (auch graue Items, Kräuter oder Erz, Münzen), eine Quest mit Goldbelohnung abgegeben, etwas beim Händler verkauft und repariert, wenn möglich eine Auktion verkauft und das Gold aus der Post geholt.
