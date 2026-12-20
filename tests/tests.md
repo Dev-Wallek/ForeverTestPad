@@ -233,6 +233,13 @@ Vorher den Ordner `ImprovedForever_Threat` in den AddOns-Ordner verlinken.
 90. Im Wheels-Tab ein Wheel der Art „Cancel buffs“ anlegen und auf eine R3-Kombination legen: Seite „Class“ zeigt die Abbrech-Buffs deiner Klasse (Druide: Gestalten, Schurke: Verstohlenheit …), nicht aktive grau; Seite „On you“ die übrigen Buffs. Einen Buff wählen bricht ihn ab; das Wheel zeigt ihn danach grau bzw. nicht mehr.
 91. Im Kampf: Gestalt bzw. Verstohlenheit (oder einen anderen Buff, der vor dem Kampf da war) über das Wheel abbrechen, je dreimal: kein `ADDON_ACTION_BLOCKED`. Ein im Kampf neu erhaltener Buff erscheint nach dem Kampf im Wheel.
 
+## Kern: Geldbuch (S-230, S-303)
+
+Das Geldbuch hat noch kein Fenster (kommt mit „Finanzen“); ich lese es nach `/reload` aus den SavedVariables.
+
+277. Ein Abend normal spielen, dabei möglichst: Münzen looten, Quest mit Gold abgeben, beim Händler verkaufen (einzeln und „Allen Plunder verkaufen“), etwas zurückkaufen, kaufen, alles reparieren und einzeln reparieren, beim Lehrer lernen, fliegen, Post mit Gold an einen eigenen Twink und an einen fremden Spieler schicken, Gold aus der Post holen, mit jemandem handeln; Friseur oder Gildenbank, falls es sie in Forever gibt (bitte sagen, ob ja). Danach `/reload` und Bescheid geben: „unknown“ liegt unter 1 % der Bewegungen, jede Handlung steht unter ihrer Quelle, Gold an den Twink als „transfer“ (beim Twink nach dem Abholen plus).
+278. Erster Login je Charakter mit dem neuen Stand: kein Fehlerfenster; nach `/reload` stehen im Geldbuch die alten Journal-Tage als Tagessummen, auch der heutige, falls an dem Tag schon mit dem alten Stand gespielt wurde. Zweiter `/reload`: nichts kommt doppelt dazu.
+
 ## Journal: Ledger
 
 Erst nach einer Spielrunde mit Daten: gelootet (auch graue Items, Kräuter oder Erz, Münzen), eine Quest mit Goldbelohnung abgegeben, etwas beim Händler verkauft und repariert, wenn möglich eine Auktion verkauft und das Gold aus der Post geholt.
