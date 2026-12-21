@@ -1,6 +1,10 @@
 # ForeverTestPad
 
-Test-Addon für WoW Forever (WoW-Variante mit eigener Controller-UI): misst mit Sonden, was Controller-Code dort darf (Fokus, Tasten, Taint), und führt die Tests im Spiel durch. Die eigentlichen Funktionen entstehen als Module in einem Fork von ImprovedForever, der als Klon neben diesem Repo liegt; Plan und Entscheidungen liegen dort. Dieses Addon wird nicht ausgeliefert.
+Test-Addon für WoW Forever (WoW-Variante mit eigener Controller-UI): misst mit Sonden, was Controller-Code dort darf (Fokus, Tasten, Taint), und führt die Tests im Spiel durch. Die eigentlichen Funktionen entstehen als Module in einem Fork von ImprovedForever, der als Klon neben diesem Repo liegt. Dieses Addon wird nicht ausgeliefert.
+
+## Pläne
+
+Pläne und Entscheidungen, auch die zu diesem Addon (Test-Fenster, Live-Log: `debug-live.md`), liegen im Fork unter `../ImprovedForever/plans/`: Reihenfolge `order.md`, Log `execution-log.md`, offene Aufgaben `todo.md`. Plan-Läufe starten aus dem Arbeitsordner darüber, dessen `CLAUDE.md` die Pfade nennt.
 
 ## Aufbau
 
