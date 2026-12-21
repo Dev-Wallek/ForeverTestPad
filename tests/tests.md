@@ -252,6 +252,21 @@ Das Geldbuch zeigt das Fenster Finanzen (282); ich lese es außerdem nach `/relo
 283. `ImprovedForever_Diary` verlinken und an, `/reload`, ein Abend mit Stufe, Quest, Zonenwechsel, gutem Loot. `/if diary`, Taste „Diary“ oder Rad-Eintrag: links die Tage mit Kurzinfo, rechts die Zeitleiste des Tages (Stufe, Quests, Orte, Tode, Loot ab grün). Mit Maus und Pad; Ränder prüfen.
 285. Journal entfernt (S-236): `ImprovedForever_Journal` aus dem AddOns-Ordner nehmen, `/reload`: kein Fehlerfenster, Immersion lädt. Touchpad-Ecke und Rad-Platz, die das Journal öffneten, öffnen jetzt das Tagebuch. Wiki sieht aus wie vorher.
 
+## Loot: Wert und Gold pro Stunde (S-308 bis S-310)
+
+286. `ImprovedForever_Loot` in den AddOns-Ordner verlinken und an, `/reload`, `/console scriptErrors 1`. Autoloot aus. Je eine Leiche, eine Truhe und ein Kraut oder Erz öffnen und bei offenem Lootfenster `/dump GetLootSourceInfo(1)`: Screenshot je Fall (gibt es die Funktion in Forever, und was liefert sie?).
+287. `/if loot` offen lassen, Autoloot an. Je einen Gegner, ein Kraut oder Erz (auch Kürschnern), einen Fisch und eine Truhe looten: mit Y auf die Herkunft (Mobs, Gather, Fishing, Other) steht jedes Item unter seiner, am aktuellen Ort. Eine Questbelohnung, ein Kauf beim Händler und ein Item aus der Post zählen nicht. In einer Gruppe einen Wurf gewinnen: unter welcher Herkunft landet das Item (melden)? Gelootete Münzen stehen unter „Coins“.
+288. Zeit: in einem Gasthaus oder einer Hauptstadt zwei Minuten stehen, die Zeit im Tooltip des Leisten-Felds „Loot run“ steigt nicht; draußen steigt sie alle 10 s. Gold/h eines Ortes im Fenster ist Wert durch Zeit dort.
+289. Fenster mit dem Pad: Steuerkreuz hoch/runter wählt einen Ort, A zeigt seine Items nach Wert sortiert, B zurück, noch einmal B schließt. Links/rechts schaltet den Zeitraum (7 / 30 / 90 Tage), Y die Herkunft, X „This character“ / „All characters“, LB/RB blättern, LS öffnet das Menü mit „Restart run“; L2/R2 wechselt zu einem offenen Spielfenster und zurück. Mit der Maus: Rad scrollt, Zeile zeigt ihren Tooltip, Schließknopf, Esc. Ränder: die längste Ortsliste scrollt im Rahmen, nichts ragt heraus.
+290. Leisten-Feld „Loot run“: zeigt Wert · Gold/h wie die Runde im Fenster; Tooltip mit Time, Worth, Vendor, Place. Klick öffnet das Fenster, Rechtsklick setzt die Runde auf 0 (Chat „loot run restarted.“). Mit einem groben Wert (mit „~“) ragt nichts über den Rand der Leiste. `ImprovedForever_Loot` aus, `/reload`: das Feld fehlt, kein Fehler.
+291. `/reload`: die Runde bleibt. Am nächsten Tag einloggen: die Runde beginnt bei 0, der Vortag steht unverändert im Fenster (Zeitraum 7 Tage).
+
+## Tasks im Berufsfenster und beim Händler (S-311 bis S-313)
+
+292. Auktionshaus, Reiter Tasks: X kurz gedrückt tut nichts, X gehalten entfernt die gewählte Task; Y öffnet das Menü (Anzahl, Entfernen), eine geänderte Anzahl ändert, was noch fehlt. Händler, Reiter Tasks: dasselbe, dazu öffnet ein Rechtsklick auf eine Task das Menü; B bei offenem Menü schließt nur das Menü, das Händlerfenster bleibt offen.
+293. Alchemie mit zwei Alchemie-Tasks und einer Schmiede-Task, Berufsfenster öffnen: daneben „Alchemy tasks“ mit genau den zwei, Fortschritt und was fehlt. L2/R2 wechselt zwischen Berufsfenster und Task-Fenster; A stellt die gewählte Task her und gibt das Pad ans Berufsfenster. B schließt das Task-Fenster, es bleibt zu, bis das Berufsfenster neu aufgeht. Die letzte Task entfernt: es schließt. Ein Beruf ohne Tasks: kein Task-Fenster. Mit der Maus: Klick, Rechtsklick (Menü), Rad, Schließknopf.
+294. Task-Fenster offen, R2 + A auf ein Rezept: „Add Task“ liegt daneben und hat das Pad; die neue Task steht danach in der Liste. Berufskarte zugleich offen: nichts überlappt. Ränder mit 1 und mit 8 oder mehr Tasks: die lange Liste scrollt im Rahmen. Bei offenem Fenster den Beruf wechseln: die Liste tauscht auf den neuen Beruf. Ein verlinkter Beruf aus dem Chat oder ein Gildenberuf: kein Task-Fenster. Über der Questliste steht kein Tasks-Panel mehr. Mit `/console taintLog 1`: das Berufsfenster dreimal mit dem Pad schließen, kein `ADDON_ACTION_BLOCKED`.
+
 ## Angeln: Köder und Waffenwechsel
 
 206. Angelmodus starten, R2 (Auswurf), gleich danach R2 R2 (Köder; mindestens ein Köder in der Tasche). Danach ist die Crossbar nicht auf die R2-Leiste geblättert, und nach dem nächsten Auswurf plündert A den Bobber. Fünfmal, einmal mit dem zweiten R2 lange gehalten. Bleibt sie geblättert: melden, ob der Köder drauf kam.
@@ -296,3 +311,4 @@ Kampfbeginn:
 - 28: bei offenem ImprovedForever-Fenster, vorn und im Hintergrund: es schließt ohne Blockade; im Kampf öffnet `/if addons` nicht, Hinweis im Chat.
 - 155: Einstellungsfenster offen: es schließt; nach dem Kampf der Reihe nach Menü×2, `/if` und die Taste „Toggle Improved Forever panel“. Erwartet: jeder Weg öffnet es, kein Fehlerfenster; sonst melden, welcher Weg nicht öffnet, und den Fehlertext (Foto genügt).
 - 208: im Angelmodus, mit der Angel aus der Tasche angelegt: die Waffen kommen zurück, ohne Blockade.
+- 293: Berufsfenster mit Task-Fenster offen: das Task-Fenster schließt ohne Blockade.
