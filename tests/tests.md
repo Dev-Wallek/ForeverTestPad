@@ -246,6 +246,12 @@ Das Geldbuch zeigt das Fenster Finanzen (282); ich lese es außerdem nach `/relo
 
 280. `ImprovedForever_Damage` verlinken und an, `/reload`, ein paar Kämpfe. `/if damage`, Taste „Damage“ oder Rad-Eintrag „Damage“ öffnet das Fenster: links die Kämpfe (Gegner, Stufe, Schaden pro Sekunde, goldener Stern beim besten gegen diesen Gegner), rechts die Zauber des gewählten Kampfs mit dem Vergleich zum besten; Y wechselt zur Reise (Schaden pro Sekunde je Stufe 1–60), L1/R1 blättert die Zauber. Mit Maus und Pad; Ränder ansehen: nichts ragt über den Rahmen, nichts liegt auf einer Rahmenlinie. Ein Gruppenkampf, der nach deinem Teil weiterläuft, steht nur einmal da.
 
+295. Sonde Schadensmesser (S-316): `/tp probe meter`, dann je ein Kampf: (a) solo gegen zwei verschiedene Gegner zugleich, (b) in einer Gruppe mit Heiler, in der du Schaden nimmst, (c) mit Selbstheilung, Schild und Heiltrank, (d) einer, in dem du nur Schaden nimmst und selbst keinen machst (wenn möglich). Nach jedem Kampf steht „Sonde meter: after fight logged“ im Chat. Danach `/tp probe meter` (aus), `/reload` und Bescheid geben, welcher Kampf welcher war; `ForeverTestPad.lua` lese ich selbst.
+
+## Flugkarte (S-314, S-315)
+
+296. Sonde Flugkarte: `/tp probe taxi`, dann in Goldhain oder Sturmwind einen Flugmeister ansprechen, bis die Karte offen ist; im Chat steht „Sonde taxi: logged“. Bitte sagen, wie die Karte aussieht (Bild mit Knöpfen oder zoombare Karte mit Zonen). `/tp probe taxi` (aus), `/reload`, Bescheid geben.
+
 ## Finanzen und Tagebuch (S-233, S-235, S-236)
 
 282. `ImprovedForever_Finances` verlinken und an, `/reload`. `/if finances`, Taste „Finances“ oder Rad-Eintrag öffnet das Fenster: oben Filter und Zeitraum (7 / 30 Tage / alles), Summenkopf, Balken je Quelle; A öffnet eine Quelle mit ihren Buchungen, B zurück. Pad: hoch/runter Zeile, LB/RB Seite, links/rechts Zeitraum, Y Filter, X dieser oder alle Charaktere. Mit der Maus ebenso. Ein frischer Zeitraum ohne Buchungen: der Hinweis „Nothing booked“, ein Klick darauf tut nichts. Ränder: nichts ragt über den Rahmen.

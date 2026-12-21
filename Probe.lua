@@ -1009,3 +1009,141 @@ function P.versions()
     end
     Done("versions", #picked .. " gear items, " .. math.min(#rows, VERSION_ROWS) .. " list rows, /reload saves the log")
 end
+
+---------------------------------------------------------------------------
+-- The damage meter's other views (S-316): after each fight, every source and
+-- spell of every meter type (taken, healing, absorbs, ...) of the newest
+-- session, with the spell details. Shows who hit, who healed whom, and what
+-- stays secret after the fight. /tp probe meter toggles it; /tp probe meter now
+-- logs the newest session at once.
+---------------------------------------------------------------------------
+local METER_SOURCES, METER_SPELLS, METER_DETAILS = 12, 15, 8
+local meterFrame, meterOn = CreateFrame("Frame"), false
+
+local function MeterTypes()
+    local list = {}
+    for name, value in pairs(Enum.DamageMeterType or {}) do list[#list + 1] = { name, value } end
+    table.sort(list, function(a, b) return a[2] < b[2] end)
+    return list
+end
+
+local function MeterSpells(id, type, source)
+    local ok, info = pcall(C_DamageMeter.GetCombatSessionSourceFromID, id, type, source.sourceGUID, source.sourceCreatureID)
+    if not ok or not info then return TP.Log("    spells: " .. (ok and "none" or "error " .. Str(info))) end
+    TP.Log(("    spells %d total=%s max=%s"):format(#info.combatSpells, Str(info.totalAmount), Str(info.maxAmount)))
+    for i = 1, math.min(#info.combatSpells, METER_SPELLS) do
+        local s = info.combatSpells[i]
+        local name = s.spellID and C_Spell and C_Spell.GetSpellName and select(2, pcall(C_Spell.GetSpellName, s.spellID))
+        TP.Log(("    spell %s %s amount=%s aps=%s creature=%s overkill=%s"):format(Str(s.spellID), Str(name),
+            Str(s.totalAmount), Str(s.amountPerSecond), Str(s.creatureName), Str(s.overkillAmount)))
+        local d = s.combatSpellDetails
+        -- (one structure per spell in the docs; a list in practice would show here as a table without unitName)
+        local list = d and d.unitName == nil and #d > 0 and d or { d }
+        for n = 1, math.min(#list, METER_DETAILS) do
+            local u = list[n]
+            if u then
+                TP.Log(("      detail unit=%s class=%s classification=%s pet=%s mob=%s amount=%s"):format(Str(u.unitName),
+                    Str(u.unitClassFilename), Str(u.classification), Str(u.isPet), Str(u.isMob), Str(u.amount)))
+            end
+        end
+    end
+end
+
+local function MeterLog(why)
+    local sessions = C_DamageMeter.GetAvailableCombatSessions() or {}
+    local last = sessions[#sessions]
+    if not last then return Done("meter", why .. ": no session") end
+    local id = last.sessionID
+    TP.Log(("meter %s: %d sessions, newest id=%s name=%s duration=%s"):format(why, #sessions, Str(id), Str(last.name),
+        Str(last.durationSeconds)))
+    for _, t in ipairs(MeterTypes()) do
+        local ok, session = pcall(C_DamageMeter.GetCombatSessionFromID, id, t[2])
+        if not ok or not session then
+            TP.Log("  type " .. t[1] .. ": " .. (ok and "none" or "error " .. Str(session)))
+        else
+            TP.Log(("  type %s=%d sources=%d total=%s duration=%s"):format(t[1], t[2], #session.combatSources,
+                Str(session.totalAmount), Str(session.durationSeconds)))
+            for i = 1, math.min(#session.combatSources, METER_SOURCES) do
+                local c = session.combatSources[i]
+                TP.Log(("   source %s creature=%s guid=%s me=%s class=%s classification=%s display=%s amount=%s aps=%s"):format(
+                    Str(c.name), Str(c.sourceCreatureID), c.sourceGUID and Str(c.sourceGUID) or "nil", Str(c.isLocalPlayer),
+                    Str(c.classFilename), Str(c.classification), Str(c.sourceDisplayType), Str(c.totalAmount),
+                    Str(c.amountPerSecond)))
+                MeterSpells(id, t[2], c)
+            end
+        end
+    end
+    Done("meter", why .. " logged, " .. #ForeverTestPadDB.probe .. " lines")
+end
+
+meterFrame:SetScript("OnEvent", function()
+    -- (the meter settles a moment after the fight)
+    C_Timer.After(2, function() MeterLog("after fight") end)
+end)
+
+function P.meter(arg)
+    if not C_DamageMeter then return Done("meter", "no C_DamageMeter in this client") end
+    if arg == "now" then return MeterLog("now") end
+    meterOn = not meterOn
+    if meterOn then meterFrame:RegisterEvent("PLAYER_REGEN_ENABLED") else meterFrame:UnregisterEvent("PLAYER_REGEN_ENABLED") end
+    Done("meter", meterOn and "on: logs after every fight; /tp probe meter again stops, /reload saves" or "off")
+end
+
+---------------------------------------------------------------------------
+-- The flight map (test from S-314): on opening it at a flight master, which
+-- window shows, the taxi map, every node in both lists, and Elwynn's
+-- rectangle on its continent with Marshal Dughan's spot worked out.
+-- /tp probe taxi toggles it.
+---------------------------------------------------------------------------
+local taxiFrame, taxiOn = CreateFrame("Frame"), false
+-- Marshal Dughan in Goldshire: Elwynn (uiMap 1429) at 42.1, 65.9; expected on 1415 0.4524, 0.7215
+local DUGHAN_MAP, DUGHAN_X, DUGHAN_Y, CONTINENT = 1429, 0.421, 0.659, 1415
+
+local function Shown(frame)
+    return frame and Str(frame:IsShown()) or "nil"
+end
+
+local function TaxiLog(system)
+    local mapID = GetTaxiMapID and GetTaxiMapID()
+    TP.Log(("taxi opened system=%s TaxiFrame=%s FlightMapFrame=%s taxiMap=%s nodes=%s"):format(Str(system),
+        Shown(TaxiFrame), Shown(FlightMapFrame), Str(mapID), Str(NumTaxiNodes())))
+    local inset = TaxiFrame and TaxiFrame.InsetBg
+    if inset then TP.Log(("taxi InsetBg %s x %s"):format(Str(inset:GetWidth()), Str(inset:GetHeight()))) end
+    for i = 1, NumTaxiNodes() do
+        local x, y = TaxiNodePosition(i)
+        TP.Log(("taxi slot %d %s at %s, %s"):format(i, Str(TaxiNodeName(i)), Str(x), Str(y)))
+    end
+    local ok, nodes = pcall(C_TaxiMap.GetAllTaxiNodes, mapID or 0)
+    for _, n in ipairs(ok and nodes or {}) do
+        TP.Log(("taxi node %s slot=%s %s at %s, %s state=%s"):format(Str(n.nodeID), Str(n.slotIndex), Str(n.name),
+            Str(n.position and n.position.x), Str(n.position and n.position.y), Str(n.state)))
+    end
+    if not ok then TP.Log("taxi GetAllTaxiNodes error " .. Str(nodes)) end
+    local rok, minX, maxX, minY, maxY = pcall(C_Map.GetMapRectOnMap, DUGHAN_MAP, CONTINENT)
+    TP.Log(("taxi rect 1429 on 1415: %s %s %s %s (expected 0.411 0.510 0.657 0.755)"):format(Str(minX), Str(maxX),
+        Str(minY), Str(maxY)))
+    if not rok then TP.Log("taxi rect error " .. Str(minX)) end
+    local wok, continent, world = pcall(C_Map.GetWorldPosFromMapPos, DUGHAN_MAP, CreateVector2D(DUGHAN_X, DUGHAN_Y))
+    if wok and world then
+        local target = mapID and mapID > 0 and mapID or CONTINENT
+        local _, pos = C_Map.GetMapPosFromWorldPos(continent, world, target)
+        TP.Log(("taxi Dughan continent=%s world=%s, %s on map %s at %s, %s (expected on 1415 0.4524 0.7215)"):format(
+            Str(continent), Str(world.x), Str(world.y), Str(target), Str(pos and pos.x), Str(pos and pos.y)))
+    else
+        TP.Log("taxi Dughan world error " .. Str(continent))
+    end
+end
+
+taxiFrame:SetScript("OnEvent", function(_, _, system)
+    -- (FlightMapFrame loads on demand: look a moment later)
+    C_Timer.After(0.5, function()
+        TaxiLog(system)
+        Done("taxi", "logged, " .. #ForeverTestPadDB.probe .. " lines; /reload saves")
+    end)
+end)
+
+function P.taxi()
+    taxiOn = not taxiOn
+    if taxiOn then taxiFrame:RegisterEvent("TAXIMAP_OPENED") else taxiFrame:UnregisterEvent("TAXIMAP_OPENED") end
+    Done("taxi", taxiOn and "on: talk to a flight master" or "off")
+end
