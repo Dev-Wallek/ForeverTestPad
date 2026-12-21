@@ -1147,3 +1147,80 @@ function P.taxi()
     if taxiOn then taxiFrame:RegisterEvent("TAXIMAP_OPENED") else taxiFrame:UnregisterEvent("TAXIMAP_OPENED") end
     Done("taxi", taxiOn and "on: talk to a flight master" or "off")
 end
+
+---------------------------------------------------------------------------
+-- Spoken's quest voice: when Spoken_Quests reads a quest window. Logs every
+-- stage its own debug records (VoiceOver.Debug:Record and :Note, hooked
+-- once), the quest events with GetQuestID and which quest panel is visible,
+-- and four times a second while an NPC window is open Spoken's head clip,
+-- whether it plays and why it is held. /tp probe spoken toggles it.
+---------------------------------------------------------------------------
+local spokenFrame, spokenOn, spokenHooked = CreateFrame("Frame"), false, false
+local SPOKEN_EVENTS = { "QUEST_GREETING", "QUEST_DETAIL", "QUEST_PROGRESS", "QUEST_COMPLETE", "QUEST_FINISHED",
+    "QUEST_ACCEPTED", "QUEST_TURNED_IN", "GOSSIP_SHOW", "GOSSIP_CLOSED" }
+local PANELS = { "QuestFrameDetailPanel", "QuestFrameProgressPanel", "QuestFrameRewardPanel", "QuestFrameGreetingPanel" }
+local lastSpokenState
+
+local function Visible(name)
+    local f = _G[name]
+    return f and f:IsVisible() and name:gsub("QuestFrame", ""):gsub("Panel", "") or nil
+end
+
+local function QuestState()
+    local shown = {}
+    for _, name in ipairs(PANELS) do shown[#shown + 1] = Visible(name) end
+    local ok, id = pcall(GetQuestID)
+    return ("questID=%s quest=%s gossip=%s panels={%s} alpha=%s"):format(ok and Str(id) or "error", Shown(QuestFrame),
+        Shown(GossipFrame), table.concat(shown, ","), QuestFrame and Str(QuestFrame:GetEffectiveAlpha()) or "nil")
+end
+
+local function SpokenState()
+    local s = Spoken
+    if type(s) ~= "table" or not s.GetCurrent then return "no Spoken API" end
+    local head = s:GetCurrent()
+    local present = type(head) == "table" and head.present or {}
+    local held = head and select(2, pcall(s.GetHeldReason, s, head))
+    return ("head=%s|%s playing=%s paused=%s queue=%s held=%s"):format(Str(present.header), Str(present.label),
+        Str(head ~= nil and s:IsPlaying(head)), Str(s:IsPaused()), Str(s:GetQueueSize()), Str(held))
+end
+
+local function HookSpoken()
+    local debug = type(VoiceOver) == "table" and VoiceOver.Debug
+    if spokenHooked or type(debug) ~= "table" then return end
+    spokenHooked = true
+    hooksecurefunc(debug, "Record", function(_, stage, message)
+        if spokenOn then TP.Log("spoken stage " .. Str(stage) .. ": " .. Str(message)) end
+    end)
+    hooksecurefunc(debug, "Note", function(_, topic, key)
+        if spokenOn then TP.Log("spoken note " .. Str(topic) .. " " .. Str(key)) end
+    end)
+end
+
+spokenFrame:SetScript("OnEvent", function(_, event)
+    TP.Log("spoken event " .. event .. " " .. QuestState() .. " " .. SpokenState())
+end)
+spokenFrame:SetScript("OnUpdate", function(self, elapsed)
+    self.t = (self.t or 0) + elapsed
+    if self.t < 0.25 then return end
+    self.t = 0
+    if not ((QuestFrame and QuestFrame:IsShown()) or (GossipFrame and GossipFrame:IsShown()) or Spoken:IsPlaying()) then return end
+    local now = QuestState() .. " " .. SpokenState()
+    if now ~= lastSpokenState then
+        lastSpokenState = now
+        TP.Log("spoken state " .. now)
+    end
+end)
+spokenFrame:Hide()
+
+function P.spoken()
+    if type(Spoken) ~= "table" then return Done("spoken", "Spoken is not loaded") end
+    HookSpoken()
+    spokenOn = not spokenOn
+    for _, event in ipairs(SPOKEN_EVENTS) do
+        if spokenOn then pcall(spokenFrame.RegisterEvent, spokenFrame, event) else spokenFrame:UnregisterEvent(event) end
+    end
+    spokenFrame:SetShown(spokenOn)
+    lastSpokenState = nil
+    Done("spoken", spokenOn and ("on" .. (spokenHooked and "" or ", Spoken_Quests' debug not found"))
+        .. ": accept a quest with a voice; /tp probe spoken again stops, /reload saves" or "off")
+end

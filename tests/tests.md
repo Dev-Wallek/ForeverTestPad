@@ -248,6 +248,10 @@ Das Geldbuch zeigt das Fenster Finanzen (282); ich lese es außerdem nach `/relo
 
 295. Sonde Schadensmesser (S-316): `/tp probe meter`, dann je ein Kampf: (a) solo gegen zwei verschiedene Gegner zugleich, (b) in einer Gruppe mit Heiler, in der du Schaden nimmst, (c) mit Selbstheilung, Schild und Heiltrank, (d) einer, in dem du nur Schaden nimmst und selbst keinen machst (wenn möglich). Nach jedem Kampf steht „Sonde meter: after fight logged“ im Chat. Danach `/tp probe meter` (aus), `/reload` und Bescheid geben, welcher Kampf welcher war; `ForeverTestPad.lua` lese ich selbst.
 
+## Immersion: Spokens Stimme im NPC-Dialog
+
+297. Sonde Spoken (Stimme erst nach dem Dialog): `/tp probe spoken`, dann (a) mit Immersion „NPC dialog as subtitles“ an eine Quest mit Stimme ansehen, kurz warten, annehmen; (b) dieselbe oder eine andere Quest mit dem Schalter aus (Interface-Editor, Abschnitt „NPC dialog“). Bitte je sagen, ob die Stimme während des Dialogs oder erst danach kam. `/tp probe spoken` (aus), `/reload`, Bescheid geben.
+
 ## Flugkarte (S-314, S-315)
 
 296. Sonde Flugkarte: `/tp probe taxi`, dann in Goldhain oder Sturmwind einen Flugmeister ansprechen, bis die Karte offen ist; im Chat steht „Sonde taxi: logged“. Bitte sagen, wie die Karte aussieht (Bild mit Knöpfen oder zoombare Karte mit Zonen). `/tp probe taxi` (aus), `/reload`, Bescheid geben.
