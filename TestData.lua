@@ -2,7 +2,7 @@
 local _, TP = ...
 TP.TESTS = {
     { id = 299, section = "Kern: Rad, Belegung und Ränge", prep = "",
-      text = "Belegung je Charakter: mit dem Hexenmeister einloggen: keine Paladin-Zauber auf den Tasten, weder in der Leiste noch im Bindings-Tab. Mit dem Paladin einloggen: seine Zauber liegen auf den alten Tasten. Beim Paladin einen Zauber auf eine freie Taste legen, zum Hexenmeister wechseln: dort ist die Taste frei.", combat = {  } },
+      text = "Belegung je Charakter: mit dem Hexenmeister einloggen: keine Paladin-Zauber auf den Tasten, weder in der Leiste noch im Bindings-Tab. Mit dem Paladin einloggen: seine Zauber liegen auf den alten Tasten. Beim Paladin einen Zauber auf eine freie Taste legen, zum Hexenmeister wechseln: dort ist die Taste frei. Touchpad-Ecken: beide Charaktere haben zuerst die bisherigen Ecken; beim Paladin eine Ecke ändern, zum Hexenmeister wechseln: dort ist sie unverändert.", combat = {  } },
     { id = 255, section = "Auktionshaus: Preise und Häuser (S-69, S-91, S-164 bis S-174)", prep = "Der Scan geht höchstens alle 15 Minuten, also zwischen den Punkten warten.",
       text = "Unterbieten (S-268): im Verkaufen-Tab ein Item mit vielen Stück zum billigsten Preis wählen (z. B. Deviatfisch): „Undercut“ liegt unter dem billigsten Angebot, kein „Left out … far under the rest“ bei Preisen dicht beieinander.", combat = {  } },
     { id = 257, section = "Kern: Einstellungen und Schalter", prep = "",

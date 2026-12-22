@@ -48,7 +48,7 @@ Gesammelt aus den Plänen; ist ein Test bestanden, wird er hier gestrichen und i
 241. Zauberstab: Wand Shoot an, auf L2 + X ein Makro auf Seite 1 der Leiste, ein anderes Makro auf Seite 2, ein Zauber auf Seite 3, auf R2 + X ein Makro. Auf einen Gegner, im Kampf die Seite wechseln: jeder Druck führt aus, was die gezeigte Seite hält (Seite 3: der Zauber). Mit Zauberstab: General-Tab „Square shoots the wand“ an, Ziel wählen, X: der Zauberstab schießt; auch im Kampf; ohne Zauberstab bleibt X wie vorher.
 242. Kombination: eine R3-Kombination auf ein eigenes Rad legen, mit einem anderen Charakter einloggen und zurück: sie ist noch da. Beim Binden erst R3, dann L2 wählen: gebunden wird L2 + R3.
 243. Makro-Abklingzeit: ein Makro, das einen Zauber mit Abklingzeit wirkt, auf die Leiste des Pads legen und im Kampf nutzen: die Abklingzeit läuft auf der Kachel.
-299. Belegung je Charakter: mit dem Hexenmeister einloggen: keine Paladin-Zauber auf den Tasten, weder in der Leiste noch im Bindings-Tab. Mit dem Paladin einloggen: seine Zauber liegen auf den alten Tasten. Beim Paladin einen Zauber auf eine freie Taste legen, zum Hexenmeister wechseln: dort ist die Taste frei.
+299. Belegung je Charakter: mit dem Hexenmeister einloggen: keine Paladin-Zauber auf den Tasten, weder in der Leiste noch im Bindings-Tab. Mit dem Paladin einloggen: seine Zauber liegen auf den alten Tasten. Beim Paladin einen Zauber auf eine freie Taste legen, zum Hexenmeister wechseln: dort ist die Taste frei. Touchpad-Ecken: beide Charaktere haben zuerst die bisherigen Ecken; beim Paladin eine Ecke ändern, zum Hexenmeister wechseln: dort ist sie unverändert.
 
 ## Immersion: Begleiter-Pads
 
