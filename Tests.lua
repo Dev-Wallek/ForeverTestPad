@@ -6,7 +6,9 @@
 -- tools/test_results.lua lists them. Escape closes the window (UISpecialFrames).
 -- The pad, while it's open: A start, X passed, Y failed, RB skip, LB
 -- screenshot, D-pad left / right the test before / after, up / down
--- scroll, B close, Select gives the pad back (held a second: taken again).
+-- scroll, RT runs the test's command shown, LT the next command, B close,
+-- Select gives the pad back (held a second: taken again).
+-- Opening it makes the account macro "Tests", for a wheel or the action bar.
 local _, TP = ...
 
 local READY = "|TInterface\\RaidFrame\\ReadyCheck-Ready:14|t "
@@ -35,6 +37,52 @@ local function NextOpen(from)
         if not (result and result.state == "pass") then return i end
     end
     return from
+end
+
+---------------------------------------------------------------------------
+-- The test's slash commands, run by a press instead of the chat box.
+-- ForeverTestPadDB.testCommand = { id, at } is the test and its command up next:
+-- saved, as /reload is often one of them
+---------------------------------------------------------------------------
+local function Command()
+    local test, saved = Current(), ForeverTestPadDB.testCommand
+    local at = saved and saved.id == test.id and test.commands[saved.at] and saved.at or 1
+    return test.commands[at], at
+end
+
+local function NextCommand()
+    local test, _, at = Current(), Command()
+    if #test.commands == 0 then return end
+    ForeverTestPadDB.testCommand = { id = test.id, at = at % #test.commands + 1 }
+    TP.RefreshTests()
+end
+
+-- The game's own table holds the commands once the chat box has read them
+-- in, SlashCmdList those it has not yet. Only read: writing would taint the chat.
+local function Handler(slash)
+    slash = slash:upper()
+    if hash_SlashCmdList[slash] then return hash_SlashCmdList[slash] end
+    for key, fn in pairs(SlashCmdList) do
+        local i = 1
+        while _G["SLASH_" .. key .. i] do
+            if _G["SLASH_" .. key .. i]:upper() == slash then return fn end
+            i = i + 1
+        end
+    end
+end
+
+-- Only from a press: /reload and some probes need one
+local function RunCommand()
+    local command = Command()
+    if not command then return end
+    local slash, rest = command:match("^(%S+)%s*(.*)$")
+    local fn = Handler(slash)
+    if not fn then return TP.Print(command .. " gibt es hier nicht (Addon aus?).") end
+    -- (moved on first: /reload ends the call)
+    NextCommand()
+    TP.Log("test command " .. command)
+    TP.Print("Ausgeführt: " .. command)
+    fn(rest, DEFAULT_CHAT_FRAME.editBox)
 end
 
 ---------------------------------------------------------------------------
@@ -125,6 +173,7 @@ function TP.FinishTest(state, how)
         if ticker then ticker:Cancel(); ticker = nil end
     end
     win.note:SetText("")
+    ForeverTestPadDB.testCommand = nil
     index = NextOpen(index % #TP.TESTS + 1)
     TP.RefreshTests()
 end
@@ -178,6 +227,11 @@ function TP.RefreshTests()
     win.child:SetHeight(win.body:GetStringHeight() + 4)
     win.scroll:UpdateScrollChildRect()
     win.status:SetText(Status(test))
+    local command, at = Command()
+    win.command:SetText(command and ("Befehl %d/%d:  |cffffffff%s|r"):format(at, #test.commands, command)
+        or "|cff9d917aKein Befehl in diesem Test|r")
+    win.runCommand:SetEnabled(command ~= nil)
+    win.nextCommand:SetEnabled(#test.commands > 1)
     win.start:SetText(run and run.id == test.id and "Neu starten" or "Start")
     if run and not win:IsShown() and not shotPending then
         banner.text:SetText("Test " .. run.id .. " läuft · /tp tests" .. (#run.blocked > 0 and " · blockiert!" or ""))
@@ -197,7 +251,7 @@ end
 
 local function Build()
     win = CreateFrame("Frame", "ForeverTestPadTests", UIParent, "BasicFrameTemplateWithInset")
-    win:SetSize(520, 460)
+    win:SetSize(520, 512)
     win:SetPoint("CENTER")
     win:SetFrameStrata("HIGH")
     win:SetMovable(true)
@@ -211,7 +265,7 @@ local function Build()
 
     local scroll = CreateFrame("ScrollFrame", nil, win, "UIPanelScrollFrameTemplate")
     scroll:SetPoint("TOPLEFT", 14, -32)
-    scroll:SetPoint("BOTTOMRIGHT", -34, 170)
+    scroll:SetPoint("BOTTOMRIGHT", -34, 222)
     local child = CreateFrame("Frame", nil, scroll)
     child:SetSize(460, 1)
     scroll:SetScrollChild(child)
@@ -223,14 +277,14 @@ local function Build()
     win.scroll, win.child, win.body = scroll, child, body
 
     local status = win:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    status:SetPoint("TOPLEFT", win, "BOTTOMLEFT", 16, 162)
+    status:SetPoint("TOPLEFT", win, "BOTTOMLEFT", 16, 214)
     status:SetWidth(488)
     status:SetJustifyH("LEFT")
     win.status = status
 
     local note = CreateFrame("EditBox", nil, win, "InputBoxTemplate")
     note:SetSize(470, 22)
-    note:SetPoint("BOTTOMLEFT", 22, 68)
+    note:SetPoint("BOTTOMLEFT", 22, 120)
     note:SetAutoFocus(false)
     note:SetScript("OnEnterPressed", note.ClearFocus)
     note:SetScript("OnEscapePressed", note.ClearFocus)
@@ -238,6 +292,13 @@ local function Build()
     noteLabel:SetPoint("BOTTOMLEFT", note, "TOPLEFT", -4, 2)
     noteLabel:SetText("Notiz (optional)")
     win.note = note
+
+    local command = win:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    command:SetPoint("BOTTOMLEFT", 16, 98)
+    command:SetWidth(488)
+    command:SetWordWrap(false)
+    command:SetJustifyH("LEFT")
+    win.command = command
 
     local function Move(step)
         index = (index - 1 + step) % #TP.TESTS + 1
@@ -251,12 +312,18 @@ local function Build()
         PAD3 = function() TP.FinishTest("pass") end,
         PAD4 = function() TP.FinishTest("fail") end,
         PADRSHOULDER = function() TP.FinishTest("skip") end,
+        PADLTRIGGER = NextCommand,
+        PADRTRIGGER = RunCommand,
         PAD2 = function() win:Hide() end,
         PADDUP = function() scroll:SetVerticalScroll(math.max(0, scroll:GetVerticalScroll() - 40)) end,
         PADDDOWN = function()
             scroll:SetVerticalScroll(math.min(scroll:GetVerticalScrollRange(), scroll:GetVerticalScroll() + 40))
         end,
     }
+    win.nextCommand = Button(win, "Nächster (LT)", 150, NextCommand)
+    win.nextCommand:SetPoint("BOTTOMLEFT", 16, 68)
+    win.runCommand = Button(win, "Ausführen (RT)", 150, RunCommand)
+    win.runCommand:SetPoint("LEFT", win.nextCommand, "RIGHT", 8, 0)
     local row1 = {
         Button(win, "<", 56, actions.PADDLEFT),
         Button(win, "Start (A)", 110, actions.PAD1),
@@ -333,13 +400,27 @@ local function BuildBanner()
     banner:Hide()
 end
 
+-- The macro that opens the window from a wheel or the action bar, for all characters
+local MACRO, MACRO_ICON = "Tests", 134400
+local function MakeMacro()
+    if InCombatLockdown() or GetMacroIndexByName(MACRO) > 0 then return end
+    if GetNumMacros() >= (MAX_ACCOUNT_MACROS or 120) then
+        return TP.Print("Kein Platz für das Makro „" .. MACRO .. "“ (allgemeine Makros voll).")
+    end
+    if CreateMacro(MACRO, MACRO_ICON, "/tp tests") then
+        TP.Print("Makro „" .. MACRO .. "“ angelegt: auf ein Rad legen, dann öffnet das Pad dieses Fenster.")
+    end
+end
+
 function TP.ToggleTests()
+    MakeMacro()
     if not win then
         Build()
         index = NextOpen(1)
-        -- (a run kept over /reload: its test)
+        -- (kept over /reload: the test under way, else the one whose command ran)
+        local kept = run or ForeverTestPadDB.testCommand
         for i, t in ipairs(TP.TESTS) do
-            if run and t.id == run.id then index = i end
+            if kept and t.id == kept.id then index = i end
         end
     end
     win:SetShown(not win:IsShown())

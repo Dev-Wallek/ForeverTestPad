@@ -22,6 +22,12 @@ def lua(text):
     return '"' + text.replace("`", "").replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+def commands(text):
+    """The slash commands in backticks, in order. Not those to fill in (<...>), nor /logout, which the game keeps from addons."""
+    found = re.findall(r"`(/[a-z][^`<]*)`", text)
+    return [c for c in found if c not in ("/logout", "/tp tests", "/dump")]
+
+
 def numbers(text):
     """The test numbers in "86–88", "34, 60 + Kampf", "4 / 52 / 53"."""
     found = []
@@ -77,7 +83,8 @@ def main():
     for t in tests:
         combat = ", ".join(lua(c) for c in t["combat"])
         out.append(f'    {{ id = {t["id"]}, section = {lua(t["section"])}, prep = {lua(t["prep"])},')
-        out.append(f'      text = {lua(t["text"])}, combat = {{ {combat} }} }},')
+        out.append(f'      text = {lua(t["text"])}, combat = {{ {combat} }},')
+        out.append(f'      commands = {{ {", ".join(lua(c) for c in commands(t["prep"] + " " + t["text"]))} }} }},')
     out.append("}")
     OUT.write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"{len(tests)} tests -> {OUT.relative_to(ROOT)}")
