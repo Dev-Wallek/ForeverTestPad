@@ -1224,3 +1224,54 @@ function P.spoken()
     Done("spoken", spokenOn and ("on" .. (spokenHooked and "" or ", Spoken_Quests' debug not found"))
         .. ": accept a quest with a voice; /tp probe spoken again stops, /reload saves" or "off")
 end
+
+---------------------------------------------------------------------------
+-- A fish biting: does the soft interact target (the bobber) change with the
+-- splash? While Fishing channels, logs its state on every change and the
+-- soft interact, error and loot events. /tp probe fish toggles it.
+---------------------------------------------------------------------------
+local FISHING = 7620
+local fishFrame, fishOn, fishing, lastSoft = CreateFrame("Frame"), false, false, nil
+local FISH_EVENTS = { "PLAYER_SOFT_INTERACT_CHANGED", "UI_ERROR_MESSAGE", "LOOT_READY", "LOOT_OPENED" }
+
+local function SoftState()
+    local u = "softinteract"
+    return ("exists=%s guid=%s name=%s"):format(Str(UnitExists(u)), Str(UnitGUID(u)), Str(UnitName(u)))
+end
+
+fishFrame:Hide()
+fishFrame:SetScript("OnUpdate", function()
+    if not fishing then return end
+    local now = SoftState()
+    if now == lastSoft then return end
+    lastSoft = now
+    TP.Log(("fish %.2f soft %s"):format(GetTime() % 1000, now))
+end)
+fishFrame:SetScript("OnEvent", function(_, event, ...)
+    if event == "UNIT_SPELLCAST_CHANNEL_START" then
+        if select(3, ...) ~= FISHING then return end
+        fishing, lastSoft = true, nil
+        TP.Log(("fish %.2f cast SoftTargetInteract=%s"):format(GetTime() % 1000, Str(GetCVar("SoftTargetInteract"))))
+    elseif event == "UNIT_SPELLCAST_CHANNEL_STOP" then
+        if fishing then TP.Log(("fish %.2f stop"):format(GetTime() % 1000)) end
+        fishing = false
+    elseif fishing then
+        local args = {}
+        for i = 1, select("#", ...) do args[i] = Str((select(i, ...))) end
+        TP.Log(("fish %.2f %s %s | %s"):format(GetTime() % 1000, event, table.concat(args, " "), SoftState()))
+    end
+end)
+
+function P.fish()
+    fishOn, fishing = not fishOn, false
+    if fishOn then
+        for _, e in ipairs({ "UNIT_SPELLCAST_CHANNEL_START", "UNIT_SPELLCAST_CHANNEL_STOP" }) do
+            fishFrame:RegisterUnitEvent(e, "player")
+        end
+        for _, e in ipairs(FISH_EVENTS) do fishFrame:RegisterEvent(e) end
+    else
+        fishFrame:UnregisterAllEvents()
+    end
+    fishFrame:SetShown(fishOn)
+    Done("fish", fishOn and "on: fish, /tp probe fish again stops, /reload saves" or "off")
+end
