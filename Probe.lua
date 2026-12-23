@@ -1132,6 +1132,18 @@ local function TaxiLog(system)
     else
         TP.Log("taxi Dughan world error " .. Str(continent))
     end
+    -- (the taxi map's own nodes to the world and back, and Thrall's spot in Orgrimmar on it)
+    for i = 1, math.min(3, ok and #nodes or 0) do
+        local n = nodes[i]
+        local nok, c, w = pcall(C_Map.GetWorldPosFromMapPos, mapID, n.position)
+        TP.Log(("taxi world node %s: ok=%s continent=%s %s, %s"):format(Str(n.nodeID), Str(nok), Str(c),
+            Str(nok and w and w.x), Str(nok and w and w.y)))
+    end
+    local tok, c, w = pcall(C_Map.GetWorldPosFromMapPos, 1454, CreateVector2D(0.316, 0.378))
+    local _, pos
+    if tok and w then _, pos = C_Map.GetMapPosFromWorldPos(c, w, mapID or 0) end
+    TP.Log(("taxi Thrall continent=%s world=%s, %s at %s, %s"):format(Str(c), Str(tok and w and w.x),
+        Str(tok and w and w.y), Str(pos and pos.x), Str(pos and pos.y)))
 end
 
 taxiFrame:SetScript("OnEvent", function(_, _, system)
@@ -1249,9 +1261,13 @@ fishFrame:SetScript("OnUpdate", function()
 end)
 fishFrame:SetScript("OnEvent", function(_, event, ...)
     if event == "UNIT_SPELLCAST_CHANNEL_START" then
-        if select(3, ...) ~= FISHING then return end
+        -- (by name: each rank has its own ID)
+        local id, name = select(3, ...), UnitChannelInfo("player")
+        local secret = issecretvalue and issecretvalue(name)
+        TP.Log(("fish %.2f channel id=%s name=%s SoftTargetInteract=%s"):format(GetTime() % 1000, Str(id), Str(name),
+            Str(GetCVar("SoftTargetInteract"))))
+        if not secret and name ~= C_Spell.GetSpellName(FISHING) then return end
         fishing, lastSoft = true, nil
-        TP.Log(("fish %.2f cast SoftTargetInteract=%s"):format(GetTime() % 1000, Str(GetCVar("SoftTargetInteract"))))
     elseif event == "UNIT_SPELLCAST_CHANNEL_STOP" then
         if fishing then TP.Log(("fish %.2f stop"):format(GetTime() % 1000)) end
         fishing = false
